@@ -1,0 +1,2029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Postpartum, Newborn, Infertility & ART - HGAL Academy</title>
+    
+    <!-- Google Fonts: Merriweather -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS (via CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* Custom Theme Setup */
+        :root {
+            --bg-dark: #0f1115;
+            --bg-gradient-start: #1a1a1a;
+            --bg-gradient-end: #0a0a0a;
+            --text-primary: #e2e8f0;
+            --text-accent: #64b5f6; /* Soft Blue for emphasis */
+            --text-highlight: #ffd54f; /* Soft Gold for key terms */
+            --text-warning: #ff8a65; /* Soft Orange/Red for dangers */
+            --vip-color: #25D366; /* WhatsApp Green */
+        }
+
+        /* Smooth scrolling for the Table of Contents */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: linear-gradient(to bottom, var(--bg-gradient-start), var(--bg-gradient-end));
+            font-family: 'Merriweather', serif;
+            color: var(--text-primary);
+            font-size: 26px; /* Requested size */
+            line-height: 1.8;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        /* Scroll Progress Bar */
+        #progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            z-index: 1000;
+        }
+
+        #progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #64b5f6, #ba68c8, #ffd54f, #00e676, #00f2fe, #ff0080);
+            width: 0%;
+            transition: width 0.1s ease-out;
+            box-shadow: 0 0 10px rgba(100, 181, 246, 0.5);
+        }
+
+        /* Text Reveal Animation */
+        .reveal-text {
+            opacity: 0;
+            transform: translateY(30px) scale(0.98);
+            transition: opacity 0.8s ease-out, transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+            margin-bottom: 2rem;
+        }
+
+        .reveal-text.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Emphasis Styling */
+        .highlight {
+            color: var(--text-highlight);
+            font-weight: 700;
+        }
+
+        .sub-accent {
+            color: var(--text-accent);
+            font-weight: 700;
+        }
+
+        .warning {
+            color: var(--text-warning);
+            font-weight: 700;
+        }
+        
+        /* Custom Table/List Styling */
+        .custom-list {
+            background: rgba(255, 255, 255, 0.03);
+            border-left: 4px solid var(--text-accent);
+            padding: 1rem 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin: 1.5rem 0;
+        }
+
+        /* Table of Contents / Note Map Styling */
+        .toc-container {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .toc-link {
+            color: var(--text-primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            transition: background-color 0.3s, color 0.3s, transform 0.2s;
+            font-size: 1.2rem; /* Slightly smaller for the menu */
+            border-left: 3px solid transparent;
+        }
+
+        .toc-link:hover {
+            background-color: rgba(100, 181, 246, 0.1);
+            color: var(--text-accent);
+            transform: translateX(10px);
+            border-left: 3px solid var(--text-accent);
+        }
+
+        .toc-link::before {
+            content: "📍";
+            margin-right: 15px;
+            font-size: 1.2rem;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+
+        /* Button Pulse Animation */
+        @keyframes pulse-vip {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); transform: scale(1); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); transform: scale(1.05); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); transform: scale(1); }
+        }
+
+        .vip-btn {
+            background: var(--vip-color);
+            animation: pulse-vip 2s infinite;
+            color: white;
+            text-decoration: none;
+            padding: 15px 35px;
+            border-radius: 50px;
+            display: inline-block;
+            font-weight: bold;
+            font-family: sans-serif;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: transform 0.2s;
+        }
+
+        /* Mobile Optimization */
+        @media (max-width: 768px) {
+            body {
+                font-size: 22px; 
+                line-height: 1.6;
+            }
+            .toc-link {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen pb-20">
+
+    <!-- Scroll Progress Bar -->
+    <div id="progress-container">
+        <div id="progress-bar"></div>
+    </div>
+
+    <!-- Main Content Container -->
+    <main class="max-w-3xl mx-auto px-6 py-12 flex flex-col">
+
+        <!-- Logo Section -->
+        <div class="flex justify-center mb-12 reveal-text visible">
+            <img src="https://i.imgur.com/eP0BFrd.png" alt="HGAL Academy Logo" class="w-full max-w-[400px] object-contain drop-shadow-2xl">
+        </div>
+
+        <!-- NOTE MAP / TABLE OF CONTENTS -->
+        <div class="reveal-text toc-container visible">
+            <h2 class="text-3xl font-bold text-[#64b5f6] mb-6 text-center border-b border-gray-700 pb-4">🗺️ Your Learning Roadmap</h2>
+            <p class="text-lg text-gray-400 mb-6 text-center italic">Click on any destination below to jump straight to that lecture section!</p>
+            <ul class="space-y-2">
+                <li><a href="#postpartum-complications" class="toc-link">1. Postpartum Complications (Fever, Sepsis, Bleeding)</a></li>
+                <li><a href="#psychiatric-illness" class="toc-link">2. Psychiatric Illness in the Puerperium</a></li>
+                <li><a href="#newborn-complications" class="toc-link">3. Newborn Complications (Asphyxia & Hypoglycaemia)</a></li>
+                <li><a href="#neonatal-jaundice" class="toc-link">4. Neonatal Jaundice</a></li>
+                <li><a href="#infertility-overview" class="toc-link">5. Overview of Infertility</a></li>
+                <li><a href="#assisted-reproduction" class="toc-link">6. Assisted Reproduction (ART & IVF)</a></li>
+            </ul>
+        </div>
+
+        <!-- Section 1: Introduction to Postpartum Complications -->
+        <div id="postpartum-complications" class="reveal-text pt-4">
+            Welcome to this lecture! 👋 Right now, we shall look into, explore, and dive deep into what we call <span class="highlight">Postpartum Complications</span>. 
+        </div>
+
+        <div class="reveal-text">
+            "Postpartum" just means "after the baby is born," and "complications" means tiny bumps in the road or problems that can happen. So, we are going to break this down step-by-step so you understand exactly what happens to a mother's body after delivery. Specifically, we are going to start by looking at three major issues: <span class="sub-accent">Puerperal Pyrexia</span>, <span class="sub-accent">Puerperal Sepsis</span>, and <span class="sub-accent">Mastitis</span>. Then, we will look at a big one called <span class="highlight">Postpartum Haemorrhage</span>.
+        </div>
+
+        <div class="reveal-text">
+            Ready? Let’s get started! 🚀
+        </div>
+
+        <!-- Puerperal Pyrexia -->
+        <div class="reveal-text">
+            First up, let's talk about <span class="highlight">Puerperal Pyrexia</span>.
+        </div>
+
+        <div class="reveal-text">
+            Now, what does that big fancy name mean? "Pyrexia" is simply a doctor's word for a <span class="highlight">fever</span>. Think of it like your body's engine getting too hot. So, Puerperal Pyrexia is defined as a <strong>febrile condition</strong> (a feverish condition) that happens within <strong>14 to 21 days</strong> of a mother delivering her baby. 🌡️
+        </div>
+
+        <div class="reveal-text">
+            This fever isn't just random; it is usually the body's alarm bell telling us there is an infection. This infection could be <strong>genital</strong> (meaning it's down in the reproductive organs, where the baby came from) or <strong>extra-genital</strong> (meaning it's somewhere else in the body, like the lungs or throat).
+        </div>
+
+        <div class="reveal-text">
+            Ideally, we want the process of having a baby (labour) to be perfectly safe, but germs can sometimes sneak in <em>during</em> labour. This happens a lot if there is a <span class="sub-accent">prolonged rupture of the membranes</span>. Imagine the water breaking as opening a protective door. If that door breaks open too early and stays open for a long time, germs have a long time to walk right in! 🕒
+        </div>
+
+        <div class="reveal-text">
+            Also, doctors and midwives have to be very careful with vaginal examinations. Even with proper care and extreme cleanliness (which we call aseptic precautions), checking the mother with our fingers during labour can accidentally push normal germs from the outside (the vagina) up into the inside (the uterine cavity, or womb). 🦠➡️🏠
+        </div>
+
+        <div class="reveal-text">
+            There is one specific germ we are particularly worried about. It's a tiny bug that can actually live peacefully in a normal, healthy vagina, but causes trouble if it gets pushed up into the womb. It is called the <span class="highlight">beta-haemolytic streptococcus</span>.
+        </div>
+
+        <div class="reveal-text">
+            So, what exactly causes this rise in temperature? Let's look at the <strong>Causes of Puerperal Pyrexia</strong>. 👇
+        </div>
+
+        <div class="custom-list reveal-text">
+            1️⃣ <strong>Genital tract infection:</strong> Infection in the mother's reproductive parts like the perineum, vagina, cervix, uterus (womb), or adnexa (the tubes and ovaries next to the womb).<br><br>
+            2️⃣ <strong>Urinary tract infection (UTI):</strong> An infection where the urine is stored (the bladder) or the tube it comes out of (the urethra).<br><br>
+            3️⃣ <strong>Incidental causes:</strong> These are other normal sicknesses a person might just happen to catch, like malaria 🦟, amoebic dysentery (a tummy bug), typhoid, or pneumonia.<br><br>
+            4️⃣ <strong>Breast issues:</strong> Things like breast engorgement (breasts getting too full of milk), mastitis (breast infection), or a breast abscess (a pocket of pus).<br><br>
+            5️⃣ <strong>Thrombotic conditions:</strong> This involves blood forming a plug or clot where it shouldn't, such as superficial thrombophlebitis (clot in a small vein) or deep vein thrombosis (DVT - a clot in a deep vein).<br><br>
+            6️⃣ <strong>Respiratory system:</strong> Issues with breathing, like a common cold, influenza (the flu), or chest problems arising after putting the mother to sleep for surgery (general anaesthesia). 🫁
+        </div>
+
+        <div class="reveal-text">
+            Sometimes, despite doing all our tests and checking everything, no cause can be found for the rise in temperature. When this happens, doctors call it <strong>Pyrexia of unknown origin</strong>. 🤷‍♂️
+        </div>
+
+        <div class="reveal-text">
+            Okay, let’s now move on to... <strong>Investigation</strong>. How do we play detective and find out what is wrong? 🕵️‍♀️
+        </div>
+
+        <div class="reveal-text">
+            First, we need to do a complete physical examination of the mother from head to toe. We also need to safely collect samples to send to the laboratory. Think of these as clues! This includes:
+            <ul class="list-disc pl-8 mt-4 space-y-2">
+                <li>A bacteriological examination of a urine specimen (checking pee for bugs).</li>
+                <li>A throat swab or sputum (spit) sample.</li>
+                <li>A high vaginal swab and a cervical swab.</li>
+                <li>In some serious cases, we do a blood culture (checking if bugs are swimming in the blood). 🩸</li>
+            </ul>
+        </div>
+
+        <div class="reveal-text">
+            We also check a blood film specifically for malaria parasites and do a blood culture to check for <strong>septicaemia</strong> (which is a big word for blood poisoning).
+        </div>
+
+        <div class="reveal-text">
+            Now that we know how to find it, how do we handle it? Let's talk about <strong>Management</strong>. How do we help the mother feel better? 💊
+        </div>
+
+        <div class="reveal-text">
+            First things first: the patient should be made to <span class="highlight">rest in bed</span>. Her body needs energy to fight the germs! 🛌
+        </div>
+
+        <div class="reveal-text">
+            If the temperature is high (about 37.9°C or more), we need to help cool her down. We can do this safely by fanning the patient, exposing a little bit of skin to the air, or using <strong>tepid sponging</strong>. "Tepid" just means lukewarm water—not freezing cold, just nicely cool enough to wipe her skin and bring the heat down. ❄️
+        </div>
+
+        <div class="reveal-text">
+            We must <strong>isolate</strong> or "barrier nurse" the patient while we are doing our investigations. This means keeping her separated from other healthy moms so we don't accidentally spread the germs. We need to thoroughly examine her for any signs of where the infection is hiding, especially checking the breast, chest, throat, and genital tract. We also need to review her records to see the type of labour she had and how the baby was delivered.
+        </div>
+
+        <div class="reveal-text">
+            Now, this part is very specific to certain parts of the world: In <strong>Nigeria</strong> and other countries where malaria is endemic (meaning it is very common and lives there all the time), we must treat her for malaria too! 🦟💊
+        </div>
+
+        <div class="reveal-text">
+            We give antimalaria drugs such as <span class="highlight">chloroquine 800mg stat</span> ("stat" is doctor code for "immediately"), and then follow it up with <strong>400mg twice daily for 3 days</strong>. This is given alongside the specific treatment for her infection, after we have sent a blood film to the lab to confirm the malaria parasites are there. 
+        </div>
+
+        <div class="reveal-text">
+            Of course, good nursing care is vital! This includes making sure she gets rest, close observation by nurses, and great physical care. 👩‍⚕️
+        </div>
+
+        <!-- Sepsis -->
+        <div class="reveal-text mt-8">
+            Now that we understand basic fevers, let’s talk about a very serious topic called <span class="highlight" style="font-size: 1.2em;">Puerperal Sepsis</span>. 🚨
+        </div>
+
+        <div class="reveal-text">
+            Puerperal sepsis is a strong infection of the genital tract (the reproductive system) that happens anytime during the <strong>first six weeks</strong> after a delivery or an abortion.
+        </div>
+
+        <div class="reveal-text">
+            Remember we talked about fever (pyrexia) earlier? Well, pyrexia in the puerperium (the time right after birth) might be due to this dangerous sepsis, or it could be other things like pyelonephritis (a kidney infection), mastitis, or pneumonia. 
+        </div>
+
+        <div class="reveal-text">
+            But make no mistake—<strong>Puerperal sepsis</strong> is very dangerous. It still accounts for a significant amount of postpartum maternal morbidity (a fancy word for sickness) and mortality (a fancy word for death). 😔
+        </div>
+
+        <div class="reveal-text">
+            Mothers with this infection are in danger of developing <span class="warning">septic shock</span> (when the whole body shuts down from infection), <span class="warning">pelvic thrombophlebitis</span> (infected blood clots in the pelvis), and <span class="warning">pelvic abscess</span> (big pockets of pus). To give you an idea of how common it is, following a normal vaginal delivery, about <strong>6% to 7%</strong> of women demonstrate febrile morbidity (fever sickness).
+        </div>
+
+        <div class="reveal-text">
+            So, what causes this? It usually happens when three things come together:
+            <ul class="list-disc pl-8 mt-4 space-y-2">
+                <li>1. <strong>The infecting organism</strong> (the bad bug) 🦠</li>
+                <li>2. <strong>The source of infection</strong> (where it came from) 📍</li>
+                <li>3. <strong>The predisposing factors</strong> (things that made it easier for the bug to attack) ⚠️</li>
+            </ul>
+        </div>
+
+        <div class="reveal-text">
+            Let's explain the <strong>Pathophysiology</strong>—which is just a big medical word that means "how the disease actually develops inside the body." 🧠
+        </div>
+
+        <div class="reveal-text">
+            It is closely related to the tiny microbes (germs) that naturally live in the vagina and cervix. I want you to think of the vagina like a beautiful, balanced garden. During pregnancy, the "flora" (the plants and bacteria living in the garden) is very similar to when a woman isn't pregnant at all. 
+        </div>
+
+        <div class="reveal-text">
+            However, in the last trimester (the very end of the pregnancy), there is a trend toward finding more of specific germs called <em>Mycoplasma genitalis</em> and anaerobic streptococci.
+        </div>
+
+        <div class="reveal-text">
+            Did you know that potentially pathogenic (bad, disease-causing) organisms can be cultured from the vagina in about <strong>80% of healthy pregnant women</strong>? 😲 It's true! They just live there quietly.
+        </div>
+
+        <div class="reveal-text">
+            These include organisms like enterococci, streptococci, and others. Normally, they don't cause trouble because the vagina has a very specific acidity level (a pH of 4 to 5). This acid acts like a superpower shield that stops the bad bugs from growing too much. This protective acid is made by the "good guy" bacteria called <em>lactobacilli</em>. 🛡️
+        </div>
+
+        <div class="reveal-text">
+            Also, the inside of the uterus (the womb itself) is normally totally sterile—meaning it is 100% free of bacteria—during the pregnancy. 
+        </div>
+
+        <div class="reveal-text">
+            <strong>But here is what happens after birth (parturition):</strong>
+        </div>
+
+        <div class="reveal-text">
+            The superpower shield disappears! The pH of the vagina changes. It goes from being <strong>acidic to alkaline</strong> (the opposite of acidic). Why? Because the baby is surrounded by amniotic fluid, and during birth, this fluid, along with blood and lochia (the normal post-birth discharge), washes through. All of these liquids are alkaline, so they wash away and neutralize the acid. Plus, the population of those good hero bacteria (lactobacilli) decreases. 📉
+        </div>
+
+        <div class="reveal-text">
+            This change creates the perfect, happy environment for aerobic organisms to grow. ("Aerobic" just means bugs that love and need oxygen to survive).
+        </div>
+
+        <div class="reveal-text">
+            Then, about <strong>48 hours postpartum (after birth)</strong>, something else happens. The leftover bits of the placenta (the organ that fed the baby) inside the womb start to naturally die off. The medical term for tissue dying is "necrosis." This dead tissue creates a wonderful, oxygen-free home for <strong>anaerobic bacteria</strong> (bacteria that <em>hate</em> oxygen and don't need it) to multiply like crazy.
+        </div>
+
+        <div class="reveal-text">
+            In fact, about <span class="highlight">70% of puerperal infections are caused by these anaerobic organisms</span>! Most of these are a shape called cocci (like the germ <em>Peptostreptococcus</em>). We also see mixed infections where another tough bug called <em>Bacteroides fragilis</em> joins the party in up to one-third of cases. 🦠
+        </div>
+
+        <div class="reveal-text">
+            Among the aerobic organisms (the oxygen-lovers), <em>Escherichia coli</em> (E. coli) is the most common bad guy, followed closely by enterococci. Infection from a bug called clostridia is very rare.
+        </div>
+
+        <div class="reveal-text">
+            Now, imagine the exact spot where the placenta was attached to the inside of the uterus. When the placenta detaches to come out, it leaves behind what is basically a large, open wound. The blood vessels there clot off to stop the bleeding, and fluid and white blood cells rush there to form lochia.
+        </div>
+
+        <div class="reveal-text">
+            The vaginal germs we just talked about can easily travel up into the uterine cavity and attack this open placental site wound. Whether they succeed depends on how many germs there are, what the pH shield is like, and if there is dead tissue there (like dead tissue caught in a stitch if the mom had a Caesarean section).
+        </div>
+
+        <div class="reveal-text">
+            Normally, the mother's body defends itself against this. But if the body's defenses break down, the bacteria invade deep into the actual muscle of the uterus (called the myometrium). From there, they can travel into the lymph system (the body's drainage pipes) and cause <span class="highlight">lymphangitis</span>, or infect the surrounding tissues to cause <span class="highlight">pelvic cellulitis</span>, or even worse, spread the infection straight through the blood (creating septic emboli, which are infected clots travelling in the blood).
+        </div>
+
+        <div class="reveal-text">
+            When all of this gets infected—the lining, the muscle, and the surrounding tissue—it's a condition called <strong>Endomyoparametritis</strong>, and it is totally life-threatening. ⚠️ It very often starts because "secundines" (which is the medical word for leftover bits of placenta or membrane pieces) get stuck and block the normal flow of the lochia out of the body.
+        </div>
+
+        <div class="reveal-text">
+            When the lochia fluid is blocked from coming out, it builds up inside the warm womb and becomes a "culture medium"—basically, a giant bowl of soup perfectly made for bacteria to grow in. Unless doctors get that flow moving again, the bacterial invasion just keeps getting worse.
+        </div>
+
+        <div class="reveal-text">
+            At this point, it’s important to consider... <strong>What makes a woman more likely to get this?</strong> We call these Predisposing Factors:
+        </div>
+
+        <div class="custom-list reveal-text">
+            🔸 Poor nutrition and hygiene (body isn't strong enough)<br>
+            🔸 Anaemia (low blood, making the mother weak)<br>
+            🔸 Premature rupture of membranes (PROM - water breaking way before labour starts)<br>
+            🔸 Prolonged rupture of membranes (water being broken for a long time)<br>
+            🔸 Prolonged labour (labour taking way too long) 🕰️<br>
+            🔸 Frequent vaginal examinations during labour (pushing bugs in) 👈<br>
+            🔸 Caesarean delivery (surgery creates more wounds)<br>
+            🔸 Forceps or vacuum delivery (tools that can cause tiny scrapes)<br>
+            🔸 Cervical or vaginal tears (lacerations)<br>
+            🔸 Manual removal of the placenta (the doctor having to put their hand in to pull the placenta out) 🤚<br>
+            🔸 Retained placental fragments or foetal membranes (leaving bits behind inside)
+        </div>
+
+        <div class="reveal-text">
+            <strong>What does Sepsis look like? (Clinical Features)</strong>
+        </div>
+
+        <div class="reveal-text">
+            The first thing you'll notice is that the patient will have a <strong>high temperature</strong>. 🤒
+        </div>
+
+        <div class="reveal-text">
+            On postpartum day 2 or 3, her uterus will feel increasingly <strong>tender</strong>. This means if you press gently on her tummy, it will be very painful to touch.
+        </div>
+
+        <div class="reveal-text">
+            If the infection spreads into the surrounding tissues and develops into <strong>parametritis</strong> (pelvic cellulitis), the fever will stay very high, and she might show signs of peritonitis (which is a dangerous inflammation of the whole lining of the belly).
+        </div>
+
+        <div class="reveal-text">
+            If you see her having <strong>erratic temperature fluctuations</strong> (fever bouncing way up and down like a rollercoaster) and <strong>severe chills</strong> where she is shivering uncontrollably 🥶, this is a huge red flag! It suggests bacteremia (bacteria swimming in her blood) and that infected clots (septic emboli) are spreading around her body, possibly even travelling to her lungs!
+        </div>
+
+        <div class="reveal-text">
+            She might also get <strong>pelvic vein thrombophlebitis</strong> (infected clots in the veins of the pelvis), usually on the right side. You will recognize this because she will have a persistent "spiking" fever (fever that shoots up like a spike) for 7 to 10 days after delivery, even if the doctors are giving her antibiotics.
+        </div>
+
+        <div class="reveal-text">
+            <strong>Diagnosis (How we figure it out)</strong> 🩺
+        </div>
+
+        <div class="reveal-text">
+            We need to take a careful history and do a physical exam. We must be sure to rule out other causes of the fever, like her breasts just being too full (engorgement), pneumonia in her lungs, or an infection on her surgery wound. An <strong>Ultrasound scan</strong> (using sound waves to see inside her tummy) can be very helpful here to see if bits of placenta are left inside. We also take blood cultures, urine cultures, and swabs from the vagina and cervix to find the exact bug.
+        </div>
+
+        <div class="reveal-text">
+            <strong>Management of Puerperal Sepsis (How we treat it)</strong> 🚑
+        </div>
+
+        <div class="reveal-text">
+            If the patient has a fever and her lochia (discharge) has stopped flowing, it means something is stuck! We must immediately do a pelvic exam to gently remove any leftover bits (secundines) that are blocking the cervix so the fluid can drain out.
+        </div>
+
+        <div class="reveal-text">
+            For medicine, we use antibiotics, and we follow two strict golden rules:<br>
+            1️⃣ We must start early to stop the infection from spreading.<br>
+            2️⃣ We must use antibiotics that are specially designed to kill <strong>anaerobic</strong> bacteria (because remember, they cause 70% of these infections!).
+        </div>
+
+        <div class="reveal-text">
+            We don't just stop when the fever drops. We must continue giving antibiotics for at least <strong>48 hours after</strong> the fever is completely gone to make sure every last bug is dead.
+        </div>
+
+        <div class="reveal-text">
+            For mild to moderate cases, broad-spectrum drugs (drugs that kill many types of bugs at once) like <strong>ampicillin</strong> and <strong>cephalosporins</strong> work well.
+        </div>
+
+        <div class="reveal-text">
+            For moderate to severe cases, doctors traditionally use a combination of penicillin and an aminoglycoside. However, remember that tough bug called <em>Bacteroides fragilis</em>? It is very stubborn and resists that medicine. So, to beat it, we often use a powerful drug called <span class="highlight">clindamycin</span>. 
+        </div>
+
+        <div class="reveal-text">
+            Therefore, the absolute best coverage is often a combination: <strong>Clindamycin + (Aminoglycoside or Ampicillin)</strong>. 💊
+        </div>
+
+        <div class="reveal-text">
+            If we suspect she has infected blood clots (thrombophlebitis), we start her on <strong>heparin therapy</strong>. Heparin is a blood thinner that increases her clotting time so the clots dissolve.
+        </div>
+
+        <div class="reveal-text">
+            If the patient has femoral thrombophlebitis (which means the clot has gone all the way down into her leg), she needs 4 to 6 weeks of heparin, followed by taking oral anticoagulants (blood thinner pills) for a few months.
+        </div>
+
+        <div class="reveal-text">
+            Finally, if the heparin doesn't work, and she still has a fever and her tummy is tender, she might have developed a <span class="warning">pelvic abscess</span> (a big pocket of pus inside). We confirm this by looking with an ultrasound (the pocket will look fluid-filled on the screen, not solid like tissue). If there is an abscess, medicine isn't enough; it requires a doctor to do <strong>surgical drainage</strong> (making a tiny cut to let the pus drain out). 🔪
+        </div>
+
+        <!-- Mastitis -->
+        <div class="reveal-text mt-8">
+            Next, we’ll look at something that affects the breasts: <span class="highlight" style="font-size: 1.2em;">Mastitis</span>. 🤱
+        </div>
+
+        <div class="reveal-text">
+            Mastitis simply means an inflammatory condition (swelling and irritation) of the breast. It may or may not actually have a bug (infection) inside it.
+        </div>
+
+        <div class="reveal-text">
+            Sometimes, in the first few days after birth, it is wrongly diagnosed. What is happening might just be <strong>engorgement</strong> or milk stasis. Think of this like a huge traffic jam of milk. This happens when the milk isn't removed properly by the baby, causing heavy pressure to build up deep inside the tiny milk sacs (called alveoli).
+        </div>
+
+        <div class="reveal-text">
+            Because of all this traffic and pressure, the milk is literally forced backwards out of the tubes and into the surrounding tissues of the breast. Ouch! 😣 It is very painful. Mastitis most commonly occurs later, usually in the <strong>second or third week</strong> postpartum.
+        </div>
+
+        <div class="reveal-text">
+            Now, <strong>Infective mastitis</strong> is a bit different. This is when actual bacteria invade the breast, and they usually sneak in through a tiny cut or crack on the nipple. Germs like <strong>Staphylococci</strong> or <strong>streptococci</strong> are the most common bad guys here. Once inside, they find that leaked milk in the tissue and feed on it, growing an infection!
+        </div>
+
+        <div class="reveal-text">
+            <strong>Causes</strong> of Mastitis include:
+            <ul class="list-disc pl-8 mt-4 space-y-2">
+                <li>Poor positioning and attachment (latch) when the baby is feeding. If the baby doesn't latch well, the milk doesn't drain out properly.</li>
+                <li>Extreme tiredness and stress in the mother.</li>
+                <li>Blocked milk ducts and extra pressure from wearing a tight-fitting bra. 👙🚫 (The breast needs room to breathe!)</li>
+            </ul>
+        </div>
+
+        <div class="reveal-text">
+            <strong>Signs and symptoms you will see:</strong>
+            <ul class="list-disc pl-8 mt-4 space-y-2">
+                <li>The mother will complain of feeling very sick, like she has the flu ("Flu-like symptoms"). 🤒</li>
+                <li>Pyrexia (Fever).</li>
+                <li>When you look at the breast, there will be a clear, reddened, very hot area on the skin.</li>
+            </ul>
+        </div>
+
+        <div class="reveal-text">
+            If this traffic jam and infection are left untreated, it can turn into an <strong>abscess</strong> (a pocket of pus)!
+        </div>
+
+        <div class="reveal-text">
+            <strong>Management:</strong><br>
+            If there is an infection, we treat it with antibiotics. But if an abscess has formed, the doctor must drain it out. 
+        </div>
+
+        <div class="reveal-text">
+            However, prevention is always the best medicine! The midwife plays a huge superhero role here. She prevents mastitis by advising the mother on <span class="highlight">correct positioning</span>, ensuring the baby is latching properly and emptying each breast fully, teaching correct handling of the breasts, and advising her to avoid any tight clothing. 
+        </div>
+
+        <div class="reveal-text">
+            Doing this ensures good practice and sends a very positive public health message to all mothers. ✅
+        </div>
+
+        <!-- Postpartum Haemorrhage -->
+        <div class="reveal-text mt-12">
+            Now that we understand these infections and complications, let’s talk about a very, very important topic. It’s a critical obstetric emergency known as <span class="highlight" style="font-size: 1.5em;">Postpartum Haemorrhage</span>. 🩸
+        </div>
+
+        <div class="reveal-text">
+            When we talk about Postpartum Haemorrhage, or PPH for short, we are dealing with one of the most common emergencies doctors and nurses face in the delivery room. 🚑 "Haemorrhage" means heavy bleeding. Sadly, it is the third most common cause of death among women during childbirth. So, this is a topic we absolutely must understand deeply.
+        </div>
+
+        <div class="reveal-text">
+            So, how do we define it exactly? 🩸
+        </div>
+
+        <div class="reveal-text">
+            Technically, the bleeding is considered <strong>minor</strong> if the amount of blood the mother loses is between 500 and 1000 mL (that's about 2 to 4 cups of liquid). It becomes a <strong>major</strong> haemorrhage if the blood loss is greater than 1000 mL.
+        </div>
+
+        <div class="reveal-text">
+            Now, here is something very interesting about that definition. In actual real-life practice, losing between 500 and 1000 mL of blood is relatively common! A mother's body makes a lot of extra blood during pregnancy, so many women can actually tolerate losing this amount quite well without getting sick. 💪 Because of this, some experts suggest that doctors should really only press the panic button and trigger emergency protocols when losses exceed 1000 mL.
+        </div>
+
+        <div class="reveal-text">
+            ⚠️ <strong>However, be very, very careful here!</strong>
+        </div>
+
+        <div class="reveal-text">
+            Estimating blood loss using just our human eyes is notoriously inaccurate. We almost always guess too low! Therefore, if a mother shows evidence of cardiovascular compromise—like tachycardia (which means her heart starts beating super fast trying to pump whatever blood is left)—or if you see that the bleeding just won't stop, <strong>emergency protocols should be instituted immediately</strong>. Do not wait! Even if it looks like she only lost a little, if her body is acting like it lost a lot, trust her body. Better safe than sorry!
+        </div>
+
+        <div class="reveal-text">
+            The good news? Like many other obstetric emergencies, PPH can often be predicted before it even happens. If we spot significant risk factors early on, we can take preventative measures to stop it. 🛡️
+        </div>
+
+        <div class="reveal-text">
+            Let’s briefly look at the <strong>Incidence</strong>. How often does this heavy bleeding happen? 🤔
+        </div>
+
+        <div class="reveal-text">
+            It occurs in approximately <strong>5% of all deliveries</strong>. Breaking that down further, it happens in about 4% of normal vaginal deliveries and slightly more often, about 6–8%, after caesarean section surgeries.
+        </div>
+
+        <div class="reveal-text">
+            At this point, it’s important to consider the <strong>Types of Postpartum Haemorrhage</strong>. We put them into two categories based on <em>when</em> the bleeding happens on the clock. ⏳
+        </div>
+
+        <div class="reveal-text">
+            First, we have <span class="highlight">Primary Postpartum Haemorrhage</span>.
+        </div>
+
+        <div class="reveal-text">
+            This is haemorrhage that starts during the third stage of labour (the moment the placenta is being delivered) and involves a loss of 500 mL of blood from the genital tract <strong>within the first 24 hours</strong> of delivery. So, this is immediate bleeding.
+        </div>
+
+        <div class="reveal-text">
+            Second, we have <span class="highlight">Secondary Postpartum Haemorrhage</span>.
+        </div>
+
+        <div class="reveal-text">
+            This is defined as a loss of 500 mL of blood occurring from the genital tract <strong>between 24 hours and 12 weeks</strong> post-delivery. Basically, the mother goes home, a few days or weeks pass, and suddenly the bleeding starts. It happens way later than you’d expect.
+        </div>
+
+        <div class="reveal-text">
+            Let’s now dive into the <span class="highlight">Causes of Primary Postpartum Haemorrhage</span>. Why does this sudden, heavy bleeding happen right after birth? 🧐
+        </div>
+
+        <div class="reveal-text">
+            The absolute most common and potentially dangerous cause is a condition called <strong>Uterine Atony</strong>.
+        </div>
+
+        <div class="reveal-text">
+            I want you to imagine the uterus (the womb) is a giant, strong muscle. After the baby is born, it needs to squeeze down incredibly tight. Think of it like closing a fist tightly around a bunch of leaky hoses—it squeezes to close off all the blood vessels where the placenta was attached. But in Uterine Atony, the uterus—even though the baby and placenta are gone and it is empty—fails to contract. It gets "lazy" or feels "boggy" like a soft sponge. Because it doesn't squeeze, it fails to control the bleeding from the placental site. It just bleeds and bleeds.
+        </div>
+
+        <div class="reveal-text">
+            What makes a uterus likely to get lazy like this? Here are the <strong>Predisposing Causes</strong> for Uterine Atony:
+        </div>
+
+        <div class="custom-list reveal-text">
+            🎈 <strong>Excessive uterine distension:</strong> Think of a balloon blown up way too big. If the uterus was stretched out too much—like if the mother was carrying twins, had polyhydramnios (too much amniotic fluid water), or had a very large baby—the muscle is too stretched out and struggles to shrink back down.<br><br>
+            👵 <strong>Multiparity:</strong> If a woman has had many, many babies in her life, the uterine muscle gets worn out. There may be fibrosis (stiff tissue) in the muscle, making it less efficient at contracting.<br><br>
+            🕓 <strong>Prolonged labour:</strong> If she was pushing and having contractions for days, the muscle is just exhausted! This leads to uterine inertia (tiredness).<br><br>
+            💉 <strong>Labour augmented with Syntocinon:</strong> Sometimes doctors use an artificial drip to force the uterus to contract during labour. This artificial stimulation can tire the muscle out, affecting how it reacts afterwards.<br><br>
+            💤 <strong>General anaesthesia:</strong> The strong medicine used to put a mother fully to sleep for surgery can relax the uterine muscle way too much.
+        </div>
+
+        <div class="reveal-text">
+            Now, a lazy uterus isn't the only cause. There are other reasons for primary bleeding:
+        </div>
+
+        <div class="reveal-text">
+            <strong>Placenta Praevia:</strong> This is when the placenta grows in the lower segment of the uterus, near the exit. The problem is, this lower segment of muscle isn't as strong as the top part. It doesn't contract as powerfully, so it doesn't stop bleeding well when the placenta detaches.
+        </div>
+
+        <div class="reveal-text">
+            <strong>Placental Abruption:</strong> This is when the placenta tears away from the wall early. This can cause blood to soak into the uterine muscle, creating a bruised, stiff condition called a "Couvelaire uterus" which refuses to contract. Even worse, an abruption can ruin the blood's ability to clot! It creates things called fibrin degradation products (FDPs) which actually float around and discourage the uterus from contracting. It’s a terrible double whammy! 😣
+        </div>
+
+        <div class="reveal-text">
+            Next, we’ll look at the causes of <span class="highlight">Secondary Postpartum Haemorrhage</span>. Remember, this is the abnormal bleeding that happens anytime from 24 hours after delivery all the way until the end of the puerperium (6 weeks).
+        </div>
+
+        <div class="reveal-text">
+            What causes this delayed, surprise bleeding?
+            <ul class="list-disc pl-8 mt-4 space-y-2">
+                <li>1️⃣ <strong>Retained placental tissue:</strong> Tiny bits of the placenta got left behind inside. The body tries to bleed them out, and they inevitably lead to infection.</li>
+                <li>2️⃣ <strong>Intra-uterine infection:</strong> An infection inside the womb, which can happen with or without bits of placenta being left behind.</li>
+                <li>3️⃣ <strong>Slow involution:</strong> "Involution" means the uterus shrinking back to its normal tiny size. If it shrinks too slowly, or if there is inadequate drainage of the lochia (the discharge gets trapped), it leads to fresh bleeding later on.</li>
+            </ul>
+        </div>
+
+        <div class="reveal-text">
+            Now that we know what causes it, we must ask: <strong>What are the Consequences of Postpartum Haemorrhage?</strong> Why are doctors so afraid of it? 😨
+        </div>
+
+        <div class="custom-list reveal-text">
+            🔴 The bleeding may be very, very rapid. The mother loses blood so fast that her heart can't pump enough, causing circulatory collapse. This leads quickly to severe shock and death.<br><br>
+            🔴 Even if she survives, losing all that blood leads to Puerperal anaemia (very low red blood cells) and long-term morbidity (feeling tired and ill for a long time).<br><br>
+            🔴 Very rarely, the massive loss of blood pressure means blood stops flowing to a tiny, important gland in the brain called the pituitary gland. The gland dies (pituitary necrosis), and this causes a lifelong disease known as <strong>Sheehan’s syndrome</strong>.<br><br>
+            🔴 It creates immense fear of further pregnancies. Nearly bleeding to death is a terrifying experience, and many mothers are traumatized.
+        </div>
+
+        <div class="reveal-text">
+            Okay, let's talk about the solutions! Let's move on to the <span class="highlight">Management of Postpartum Haemorrhage</span>. How do we save the day? 🏥
+        </div>
+
+        <div class="reveal-text">
+            First is the <strong>Measurement of blood loss</strong>. As I told you earlier, blood that spills onto the bed linen, the floor, and the dressings is often totally ignored! Usually, doctors only measure the blood that actually falls into a collection bowl. This means the estimated loss they write down is almost inevitably lower than the actual amount the mom lost. The mother’s physical response will depend heavily on her haemoglobin level (how strong her blood was before she started bleeding).
+        </div>
+
+        <div class="reveal-text">
+            Our main weapons against this are <strong>Oxytocic drugs</strong>. These are medicines that act like a drill sergeant, shouting at the lazy uterus to contract and squeeze! Two main ones are used:
+        </div>
+
+        <div class="reveal-text">
+            💊 <strong>Ergometrine (0.5 mg):</strong> This medicine produces tonic contractions—meaning one long, hard, sustained squeeze. It is also a vasoconstrictor, which means it tightens up blood vessels everywhere. Because it tightens all blood vessels, it may dangerously raise the mother's overall blood pressure, so doctors have to be very careful giving it intravenously (into the vein). Its squeezing effect on the uterus lasts a long time: 2–3 hours.
+        </div>
+
+        <div class="reveal-text">
+            💊 <strong>Oxytocin (5 units):</strong> This is synthetic oxytocin, and it produces rhythmic contractions (squeeze, relax, squeeze, relax). The great thing is it is virtually free from systemic side effects in normal therapeutic doses. However, its action is very short, lasting only 20–30 minutes.
+        </div>
+
+        <div class="reveal-text">
+            <em>Note:</em> There is a famous brand name called <em>Syntometrine</em> that actually combines both of these drugs into one shot! In an emergency, either can be given IV for almost immediate effect.
+        </div>
+
+        <div class="reveal-text">
+            Here is the general <strong>Plan of Treatment</strong> if a mother starts bleeding heavily. The aim is incredibly simple: Stop the patient from bleeding! 🛑
+        </div>
+
+        <div class="custom-list reveal-text">
+            1. <strong>Give an oxytocic drug intravenously</strong> (as we just discussed) immediately.<br><br>
+            2. <strong>Rub up a contraction!</strong> The doctor or midwife literally puts their hand on the mother's tummy and massages the uterus aggressively to wake up the muscle and stimulate it. If the placenta hasn't come out yet, they will attempt removal by gentle cord traction (pulling the cord).<br><br>
+            3. Do a rapid assessment of the mother’s condition. Set up a wide IV line right away, run fluids, and send her blood to the lab for a cross-match immediately (so we can give her a blood transfusion).<br><br>
+            4. <strong>Treat the specific cause!</strong> (Find the leak and stop it).
+        </div>
+
+        <div class="reveal-text">
+            If the placenta has already been delivered, the doctor must inspect it closely. Is a piece missing? If in doubt, an exploration of the inside of the uterus must be carried out to find the missing piece.
+        </div>
+
+        <div class="reveal-text">
+            If the doctor feels the tummy and the uterus appears to be well-contracted (it feels hard like a rock), but the blood is <em>still</em> pouring out, they must suspect damage to the cervix or vagina (like a hidden tear or laceration). Proper assessment to find these tears requires exploring the area under anaesthesia.
+        </div>
+
+        <div class="reveal-text">
+            If you have checked for tears and there are none, and you've made sure no placenta is left behind, then by elimination, <strong>Uterine Atony</strong> is the final diagnosis.
+        </div>
+
+        <div class="reveal-text">
+            Let’s zoom in on the <span class="highlight">Treatment of Uterine Atony</span> specifically. What if the muscle just won't squeeze? 📉
+        </div>
+
+        <div class="reveal-text">
+            <strong>Administer Prostaglandins:</strong> If the oxytocin drugs fail, we use a different chemical called a prostaglandin. Specifically, one called carboprost (brand name Hemabate). It is given by intramuscular injection (a shot in the muscle) at a dose of 250 micrograms, and the dose can be repeated.
+        </div>
+
+        <div class="reveal-text">
+            <strong>Bimanual Compression:</strong> Once you've ruled out tears or retained placenta, the doctor performs bimanual compression. "Bi" means two, and "manual" means hands. One hand goes inside the mother (into the anterior fornix of the vagina), and the other hand pushes down hard on her abdomen from the outside. The doctor literally sandwiches the uterus between their two hands and squeezes hard to manually control the bleeding and stimulate the muscle. ✊
+        </div>
+
+        <div class="reveal-text">
+            <strong>Uterine Packing:</strong> Occasionally, if it still bleeds, we might need to pack the entire inside of the empty uterus firmly with medical gauze, like stuffing a giant wound. This usually stays in place for at least 12 hours.
+        </div>
+
+        <div class="reveal-text">
+            If a contraction is still not obtained after all this, a <strong>Hysterectomy</strong> (a major surgery to completely remove the uterus) must be carried out. By this time, the patient is likely bleeding to death and in serious condition. The decision for the surgeon to operate and remove the womb is very difficult, but it must not be made too late, or the mother will die.
+        </div>
+
+        <div class="reveal-text">
+            <em>Important Note:</em> In any case of persistent, unstoppable bleeding, a doctor must always do a blood test to check if there is a blood clotting defect (meaning her blood has lost the ability to clot at all)!
+        </div>
+
+        <div class="reveal-text">
+            Next, let's look at the <span class="highlight">Management of Secondary Postpartum Haemorrhage</span>. What do we do if she bleeds weeks later?
+        </div>
+
+        <div class="reveal-text">
+            For this delayed bleeding, we do the following:
+            <ul class="list-disc pl-8 mt-4 space-y-2">
+                <li>📡 Do an Ultrasound scan to detect any tiny retained products (pieces of placenta) left behind.</li>
+                <li>💊 Give powerful Antibiotics (broad-spectrum combined with an anti-anaerobe medicine, e.g., metronidazole) to fight the deep infection.</li>
+                <li>🏥 Perform a surgical evacuation of the uterus (scraping it clean) if pieces of conception are seen on the scan.</li>
+            </ul>
+        </div>
+
+        <div class="reveal-text">
+            <em>Warning:</em> This delayed bleeding can be a treacherous, tricky condition! Bleeding sometimes persists heavily even after the doctors have evacuated and scraped the uterus clean. Occasionally, packing the uterus with gauze or even doing a full hysterectomy is required to save her life.
+        </div>
+
+        <div class="reveal-text">
+            Now, let's bring everything we just learned together with a comprehensive, step-by-step <span class="highlight">Summary of Management of Postpartum Haemorrhage</span>. Think of this as the ultimate emergency checklist! ✅
+        </div>
+
+        <div class="reveal-text">
+            <strong>1. General Measures (The basics):</strong><br>
+            • Evaluate excessive bleeding immediately.<br>
+            • Assess the overall patient status (is she awake, pale, dizzy?).<br>
+            • Notify other members of the obstetrics team immediately (Shout for help! Obtain help!). 📢<br>
+            • Review her clinical course for a probable cause: Was it hard to remove the placenta? Were forceps used? Are there other risk factors we knew about?<br>
+            • Have the operating room (OR) and personnel on standby just in case.
+        </div>
+
+        <div class="reveal-text">
+            <strong>2. Monitor and Maintain Circulation (Keep the blood pumping):</strong><br>
+            • Establish IV access immediately: insert 2 large-bore cannulas (big IV tubes) into her arms.<br>
+            • Type and cross-match her blood for a transfusion.<br>
+            • Begin or increase a crystalloid infusion (pumping clear fluids into her veins to keep her pressure up).<br>
+            • Assess for clotting or check her coagulation profile in the lab.
+        </div>
+
+        <div class="reveal-text">
+            <strong>3. Evaluation (Perform these checks in Rapid Succession):</strong><br>
+            • Assess her hemodynamic status (Check Blood Pressure and Pulse).<br>
+            • Perform a Bimanual examination: check inside to assess for uterine atony.<br>
+            • Palpate (feel) for retained placental fragments or a dangerous uterine rupture.<br>
+            • Visually inspect the perineum, vulva, vagina, and cervix for any lacerations (tears), hematomas (blood pockets), or inversions (womb turning inside out).<br>
+            • Recruit assistance for proper light and exposure. You or an assistant may need to re-inspect the placenta in the bowl.<br>
+            • Assess if her blood is clotting on the floor/bed.
+        </div>
+
+        <div class="reveal-text">
+            Here are your <strong>Targeted Interventions</strong> depending on what cause you find:
+        </div>
+
+        <div class="custom-list reveal-text">
+            <span class="highlight">If you find Uterine Atony (Lazy Womb):</span><br>
+            • Immediate bimanual massage.<br>
+            • Administer uterotonics (medicines to squeeze the womb) with precautions:<br>
+            &nbsp;&nbsp;- Oxytocin IV (10–40 units in 1 Liter of saline, run continuously).<br>
+            &nbsp;&nbsp;- Methylergonovine IM (0.2 mg; you can repeat this in 2–4 hours).<br>
+            &nbsp;&nbsp;- 15-methyl PGF 2 α (Hemabate) IM (0.25 mg every 15-90 minutes, up to a maximum of 8 doses).<br>
+            &nbsp;&nbsp;- Dinoprostone Suppository (given vaginally or rectally, 20mg).<br>
+            &nbsp;&nbsp;- Misoprostol (800–1000 µg pushed rectally).<br>
+            • Use intrauterine tamponade (like inserting a Bakri balloon and inflating it, or packing with gauze).<br>
+            • Operative measures if all else fails: Compression sutures, arterial ligation/embolization (tying off the blood pipes), or a complete Hysterectomy.
+        </div>
+
+        <div class="custom-list reveal-text">
+            <span class="highlight">If you find a Retained Placenta:</span><br>
+            • Manual removal using a hand; manage any atony as described above.<br>
+            • Use Ultrasound guidance to assure you have achieved complete removal.<br>
+            • Suction curettage (vacuuming the womb, ideally with ultrasound while in the OR).<br>
+            • Maintain high suspicion for a rare condition called "placenta accreta" (where the placenta is glued to the muscle and needs major surgical intervention).
+        </div>
+
+        <div class="custom-list reveal-text">
+            <span class="highlight">If you find Genital Tract Lacerations or Hematomas:</span><br>
+            • Repair and stitch the lacerations immediately.<br>
+            • Good exposure to see what you are doing is critical—get assistance and move the patient to the OR.<br>
+            • Absolutely NO blindly placed sutures! (You must see what you are sewing).<br>
+            • Packing the vagina may be necessary.<br>
+            • Observe stable, asymptomatic hematomas (pockets of blood that aren't growing).
+        </div>
+
+        <div class="custom-list reveal-text">
+            <span class="highlight">If you find Coagulopathy (Blood won't clot):</span><br>
+            • Give appropriate factor replacement (blood products from the lab).<br>
+            • Identify and fix the underlying cause triggering the clotting failure (e.g., massive haemorrhage, deep infection, or amniotic fluid embolism).
+        </div>
+
+        <div class="reveal-text">
+            Finally, let’s talk about <span class="highlight">Precautionary Measures to Prevent or Minimize PPH</span>. Prevention is always better than cure! 🛡️ Here is how we stop it before it gets bad:
+        </div>
+
+        <div class="reveal-text">
+            <strong>Before Delivery:</strong><br>
+            Get a baseline haematocrit (check her blood strength). Type and screen her blood (and fully cross-match blood if she is high risk). Secure a good IV access line early. Get baseline coagulation studies if indicated. Identify all those risk factors we talked about earlier!
+        </div>
+
+        <div class="reveal-text">
+            <strong>In the Delivery Room:</strong><br>
+            Avoid excessive traction (pulling) on the umbilical cord. Use delivery tools like forceps and vacuums very judiciously (carefully). Inspect the delivered placenta carefully for complete removal. Perform a digital exploration (using fingers) of the inside of the uterus if indicated. Practice <strong>Active Management of the Third Stage</strong> of labour (giving medicine right as the baby is born to prevent bleeding). Visualize the cervix and vagina to check for hidden tears. Remove all blood clots from the vagina before moving the patient to recovery.
+        </div>
+
+        <div class="reveal-text">
+            <strong>In the Recovery Area:</strong><br>
+            Closely observe the patient for any excessive bleeding. Continue giving uterotonic agents if needed. Frequently palpate (feel) the uterus and massage it to keep it firm and contracted. Determine her vital signs frequently.
+        </div>
+
+        <!-- Psychiatric Illness -->
+        <div id="psychiatric-illness" class="reveal-text mt-16 border-t border-gray-700 pt-12">
+            Okay, let’s now move on to a completely different but equally important topic in medicine: <span class="highlight" style="font-size: 1.5em;">Psychiatric Illness in the Puerperium</span>. 🧠🏥
+        </div>
+
+        <div class="reveal-text">
+            We already know that "puerperium" is just the fancy medical word for the time period <em>after</em> a woman gives birth. "Psychiatric" means we are looking at the health of the mind and the emotions. So, we are going to look at mental health issues that can happen to new mothers.
+        </div>
+
+        <div class="reveal-text">
+            Having a baby is a huge change, and sometimes the brain struggles to adjust. We are going to focus on two main conditions: <span class="sub-accent">Puerperal Psychosis</span> and <span class="sub-accent">Postpartum Depressive Illness</span>. Let's dive right in with the first one.
+        </div>
+
+        <div class="reveal-text">
+            <strong>1. Puerperal Psychosis</strong> 🌪️
+        </div>
+
+        <div class="reveal-text">
+            I want you to think of this as a very sudden, severe storm in the brain. Puerperal psychosis is a serious disorder. It affects between <strong>1 in 500</strong> and <strong>1 in 1000</strong> women after they deliver their baby. 
+        </div>
+
+        <div class="reveal-text">
+            So, when does this storm hit? ⏱️ Well, it rarely happens immediately on day one. It rarely presents before the 3rd day after birth. It most commonly shows up exactly on the <strong>5th day</strong>. 
+        </div>
+
+        <div class="reveal-text">
+            However, it usually strikes before the baby is 4 weeks old. To be very specific: half of all the cases will happen within the first week, the majority will happen within 2 weeks, and almost all cases appear within 3 months of delivery.
+        </div>
+
+        <div class="reveal-text">
+            There is a really important risk factor you absolutely need to know: If a woman has had a condition called <strong>bipolar illness</strong> before (which is a sickness that causes extreme mood swings), or if she has had <strong>postpartum psychosis</strong> in a previous pregnancy, she has about a <strong>50% chance</strong> (that is a 1 in 2 chance!) of becoming ill again with this baby. 📉
+        </div>
+
+        <div class="reveal-text">
+            Because this risk is so incredibly high, it completely justifies us carefully assessing and monitoring these high-risk women during their pregnancy. Also, with the woman's permission, doctors should use <strong>prophylactic intervention</strong> immediately after delivery. ("Prophylactic" is a superhero word that means "preventative treatment"—using medicine like a shield before the storm even starts).
+        </div>
+
+        <div class="reveal-text">
+            So, what does Puerperal Psychosis actually look like? 🧐
+        </div>
+
+        <div class="reveal-text">
+            It is characterized by a <strong>sudden onset</strong> in those early days after delivery. The condition gets worse (deteriorates) on a daily basis. The onset is characteristically abrupt (it just snaps into action), and the clinical picture changes rapidly.
+        </div>
+
+        <div class="reveal-text">
+            The symptoms include:
+            <ul class="list-disc pl-8 mt-4 space-y-2">
+                <li><strong>Psychosis:</strong> This means losing touch with reality.</li>
+                <li><strong>Delusions:</strong> Firmly believing things that simply aren't true.</li>
+                <li><strong>Fear and Perplexity:</strong> Being very afraid and extremely confused. 😧</li>
+                <li><strong>Confusion and Agitation:</strong> Feeling restless, mixed up, and unable to sit still.</li>
+                <li>Sometimes <strong>Hallucinations:</strong> Seeing or hearing things that aren't actually there.</li>
+                <li>Severe disturbance in her normal behavior.</li>
+            </ul>
+        </div>
+
+        <div class="reveal-text">
+            Let's break down the <strong>Risk Factors</strong> for this condition. Who is most likely to get it?
+            <ul class="list-disc pl-8 mt-4 space-y-2">
+                <li>Someone with a previous history of puerperal psychosis.</li>
+                <li>Someone with a previous history of severe non-postpartum depressive illness.</li>
+                <li>Someone with a <strong>Family history</strong> (like a parent or a sister) of bipolar disorder or affective psychosis. 🧬</li>
+            </ul>
+        </div>
+
+        <div class="reveal-text">
+            And specifically, what are the exact <strong>Signs and Symptoms</strong> you should watch out for?
+            <ul class="list-disc pl-8 mt-4 space-y-2">
+                <li>Restless agitation (she simply can't sit still or relax).</li>
+                <li>Insomnia (she can't sleep at all). 😴</li>
+                <li>Perplexity and confusion.</li>
+                <li>Fear and suspicion of the people around her.</li>
+                <li>Delusions and hallucinations.</li>
+                <li>Failure to eat and drink. 🍽️ (This is very dangerous for her body).</li>
+                <li>Thoughts of self-harm.</li>
+                <li>Depressive symptoms like guilt, feeling completely worthless, or hopeless.</li>
+                <li><strong>Loss of insight.</strong> This is critical: she does not realize she is sick. She thinks her reality is perfectly normal.</li>
+            </ul>
+        </div>
+
+        <div class="reveal-text">
+            Okay, let’s now move on to <strong>Management</strong>. How do doctors fix this? 👩‍⚕️
+        </div>
+
+        <div class="reveal-text">
+            This is an absolute medical emergency. The patient should be referred <strong>urgently</strong> to a psychiatrist (a mind doctor). Usually, she will need to be admitted safely into a psychiatric unit in the hospital.
+        </div>
+
+        <div class="reveal-text">
+            Ideally, this shouldn't be just any random ward. If possible, she should go to a special <strong>Mother and Baby Unit</strong> under the supervision of a specialist perinatal mental healthcare team. 👶👩
+        </div>
+
+        <div class="reveal-text">
+            Why is this so important? Because these special units prevent the baby from being separated from the mother while she gets better. Keeping them together helps with their bonding and totally protects their future relationship.
+        </div>
+
+        <div class="reveal-text">
+            <strong>Treatments include:</strong>
+            <ul class="list-disc pl-8 mt-4 space-y-2">
+                <li><strong>Acute pharmacotherapy:</strong> This means using strong, fast-acting medicines called neuroleptic drugs (like <em>chlorpromazine</em> or <em>haloperidol</em>). 💊</li>
+                <li><strong>Treatment of mania:</strong> If she is overly energetic and manic, doctors use <em>lithium carbonate</em> to calm the brain down.</li>
+                <li><strong>Electroconvulsive therapy (ECT):</strong> This sounds scary, but it's a very safe, controlled medical procedure used particularly for very severe depressive psychoses to sort of "reboot" the brain. ⚡</li>
+                <li><strong>Antidepressants:</strong> These are a second-line treatment. Why? Because they are slow! They take 10–14 days to actually start working.</li>
+            </ul>
+        </div>
+
+        <div class="reveal-text">
+            Recovery usually happens slowly over <strong>4–6 weeks</strong>. However, treatment with antidepressants will be needed for at least <strong>six months</strong> after she feels better to ensure she stays well.
+        </div>
+
+        <div class="reveal-text">
+            It's important to remember that these women remain at high risk of the illness coming back (we call this recurrence), both in future pregnancies and at other times in their life.
+        </div>
+
+        <div class="reveal-text">
+            The risk of recurrence in a future pregnancy is approximately <strong>1 in 2</strong>. This is especially true if she gets pregnant again within two years of the pregnancy that was complicated by puerperal psychosis.
+        </div>
+
+        <div class="reveal-text">
+            Because of this, women with a previous history should be considered for <strong>prophylactic lithium</strong> (preventative medicine), started on the very first day after giving birth to their next baby. 🗓️
+        </div>
+
+        <div class="reveal-text">
+            Let's talk about <strong>Prevention</strong>. Can we stop this before it starts?
+        </div>
+
+        <div class="reveal-text">
+            <strong>Primary Prevention:</strong> There is some good evidence that starting lithium or antipsychotics very soon after delivery successfully reduces the risk of becoming ill for those with a past history. However, it can be tricky for doctors to get the medicine levels high enough (to a therapeutic level) quickly enough to stop very early onset psychosis.
+        </div>
+
+        <div class="reveal-text">
+            <strong>Secondary Prevention:</strong> This involves simply identifying the women with a past history of bipolar illness or postpartum psychosis while they are pregnant. The team then creates a strict "peripartum management plan" aiming for early detection and prompt intervention if any symptoms appear.
+        </div>
+
+        <div class="reveal-text">
+            Now that we understand Psychosis, let’s talk about the second major mental condition...
+        </div>
+
+        <div class="reveal-text">
+            <strong>2. Postpartum Depressive Illness</strong> 🌧️
+        </div>
+
+        <div class="reveal-text">
+            Unlike psychosis, Postpartum Depressive Illness is a <strong>non-psychotic disorder</strong>. This means the mother is still in touch with reality; she just feels overwhelmingly sad. Depression can be classified as 'minor' or 'major'. Major depression can be further divided into 'mild', 'moderate', and 'severe' categories.
+        </div>
+
+        <div class="reveal-text">
+            It is absolutely crucial to distinguish true postpartum depression from the <strong>"Postpartum Blues"</strong> (which people often call the baby blues). The blues are very common, normal, and fleeting (they go away quickly). But true depression is deep and serious.
+        </div>
+
+        <div class="reveal-text">
+            Here are the stats: Between <strong>10 and 15 percent</strong> of women will suffer from some form of depression in the first year after their baby is born. 📊
+            <ul class="list-disc pl-8 mt-4 space-y-2">
+                <li>At least <strong>7%</strong> will have mild major depressive illness.</li>
+                <li>Many more will have minor depression.</li>
+                <li><strong>3–5%</strong> will suffer a severe major post-natal depressive episode.</li>
+            </ul>
+        </div>
+
+        <div class="reveal-text">
+            Without treatment, most women will recover naturally within 3–6 months. However, sadly, <strong>1 in 10</strong> will still be depressed an entire year later if they don't get help. 🗓️
+        </div>
+
+        <div class="reveal-text">
+            What are the <strong>Risk Factors</strong> for Post-natal Depressive Illness?
+            <ul class="list-disc pl-8 mt-4 space-y-2">
+                <li>Past history of psychiatric illness.</li>
+                <li>Depression during the pregnancy itself.</li>
+                <li><strong>Obstetric factors:</strong> Like having a tough Caesarean section, or tragically losing a baby (foetal/neonatal loss).</li>
+                <li>Social isolation and deprivation (being poor or feeling totally alone without help). 🏚️</li>
+                <li>Poor relationships (fighting with their partner).</li>
+                <li>Recent adverse life events (like a death in the family or a major illness).</li>
+                <li>Having severe post-natal 'blues' that never seemed to go away.</li>
+            </ul>
+        </div>
+
+        <div class="reveal-text">
+            Let’s look at the <strong>Symptoms</strong> of severe postpartum/post-natal depressive illness. These include:
+            <ul class="list-disc pl-8 mt-4 space-y-2">
+                <li>Early-morning awakening (waking up way too early and not being able to go back to sleep). ⏰</li>
+                <li>Poor appetite (food tastes like cardboard).</li>
+                <li><strong>Diurnal mood variation:</strong> This is a key sign! It means her mood changes depending on the time of day, usually feeling the absolute worst right in the mornings.</li>
+                <li>Low energy and low libido (sex drive).</li>
+                <li>Loss of enjoyment in things she used to love.</li>
+                <li>Lack of interest in the world.</li>
+                <li>Impaired concentration. 🧠</li>
+                <li>Tearfulness (crying all the time). 😢</li>
+                <li>Feelings of intense guilt and failure as a mother.</li>
+                <li>Anxiety.</li>
+                <li>Thoughts of self-harm or suicide.</li>
+                <li>Thoughts of <strong>harm to the baby</strong>. 👶⚠️ (These are scary thoughts, but they are a symptom of the disease).</li>
+            </ul>
+        </div>
+
+        <div class="reveal-text">
+            Next, let's look at the <strong>Clinical Features</strong>. How does it present itself?
+        </div>
+
+        <div class="reveal-text">
+            In contrast to puerperal psychosis (which is super sudden and early), non-psychotic postpartum depression usually presents much <strong>later</strong> in the post-natal period. It most commonly appears around <strong>6 weeks</strong> after birth, with a much more <strong>gradual onset</strong>. It creeps in slowly like a turtle. 🐢
+        </div>
+
+        <div class="reveal-text">
+            Because it happens around 6 weeks, the standard 6-week post-natal checkup with the doctor is actually an ideal opportunity to detect early depression. But unfortunately, because it creeps in, the signs are often missed.
+        </div>
+
+        <div class="reveal-text">
+            Note that <em>severe</em> post-natal disorders usually present earlier than the milder forms. In severe cases, biological factors (the body's chemistry being messed up) might be way more important than psychosocial factors (how her life situation is).
+        </div>
+
+        <div class="reveal-text">
+            So, what are the <strong>Treatment Options</strong>? 💊🗣️
+            <ul class="list-disc pl-8 mt-4 space-y-2">
+                <li>Remedy of social factors (fixing housing issues, getting her a babysitter, or fixing support issues).</li>
+                <li>Non-directive counselling (talking to a professional).</li>
+                <li>Interpersonal psychotherapy.</li>
+                <li>Cognitive–behavioural therapy (CBT).</li>
+                <li><strong>Drug therapy:</strong> If medicine is needed, doctors often use drugs called tricyclic antidepressants.</li>
+            </ul>
+        </div>
+
+        <div class="reveal-text">
+            Here is a general rule to remember: The <strong>earlier</strong> the depression starts and the more <strong>severe</strong> it becomes, the more likely it is that formal psychiatric intervention (strong medicine and hospital time) will be needed.
+        </div>
+
+        <div class="reveal-text">
+            However, randomized trials have shown that <strong>non-directive counselling</strong> from specially trained midwives and health visitors is incredibly beneficial for milder disorders! Even something as simple as encouraging the mother to join a local post-natal group with other moms can prevent social isolation and totally limit depression! 🤝
+        </div>
+
+        <div class="reveal-text">
+            Just like with psychosis, women with a past history of severe post-natal depressive illness may be excellent candidates for prophylactic (preventative) treatment. The help of a specialist should be sought <em>before</em> delivery.
+        </div>
+
+        <div class="reveal-text">
+            At this point, it’s important to consider the <strong>Adverse Sequelae</strong>. That's a fancy term for "what are the bad consequences if we ignore this and don't treat it?"
+        </div>
+
+        <div class="reveal-text">
+            <strong>Immediate Consequences:</strong>
+            <ul class="list-disc pl-8 mt-4 space-y-2">
+                <li>Physical morbidity (sickness in the mom).</li>
+                <li>Suicide or Infanticide (the tragic killing of the infant). ⚠️</li>
+                <li>Prolonged psychiatric morbidity (staying sick for a very long time).</li>
+                <li>Damaged social attachments to the infant (they fail to bond).</li>
+                <li>Disrupted emotional development of the infant.</li>
+            </ul>
+        </div>
+
+        <div class="reveal-text">
+            <strong>Later Consequences:</strong>
+            <ul class="list-disc pl-8 mt-4 space-y-2">
+                <li>Social and cognitive effects on the child growing up. 🧒</li>
+                <li>Psychiatric morbidity in the child later in life.</li>
+                <li>Marital breakdown (divorce). 💔</li>
+                <li>Future mental health problems for the mother.</li>
+            </ul>
+        </div>
+
+        <div class="reveal-text">
+            Finally, let's touch on the <strong>Prevention of Post-natal Depression</strong>.
+        </div>
+
+        <div class="reveal-text">
+            <strong>Secondary prevention:</strong> Early detection and prompt intervention will significantly reduce the duration and severity of the illness. Catch it early, fix it fast!
+        </div>
+
+        <div class="reveal-text">
+            <strong>Primary prevention:</strong> Currently, there is actually no evidence that screening for risk factors <em>during</em> pregnancy prevents PND from happening. However, regular postnatal visiting by a health professional to check on women in an "at-risk" population <em>has</em> been proven to reduce rates of PND. Just checking in helps!
+        </div>
+
+        <!-- Newborn Complications (Asphyxia & Hypoglycaemia) -->
+        <div id="newborn-complications" class="reveal-text mt-16 border-t border-gray-700 pt-12">
+            Now that we understand the mother's challenges, let’s talk about the baby! We are going to look into two major conditions for newborns: <span class="highlight" style="font-size: 1.5em;">Asphyxia Neonatorum</span> and <span class="highlight" style="font-size: 1.5em;">Hypoglycaemia</span>. 👶
+        </div>
+
+        <div class="reveal-text">
+            Imagine a baby taking their very first breath—it’s a critical moment. But sometimes, things don't go as planned. Let's start with the first condition.
+        </div>
+
+        <div class="reveal-text">
+            So, what exactly is <strong>Asphyxia Neonatorum</strong>? 🧐
+        </div>
+
+        <div class="reveal-text">
+            Think of it as a situation where a baby simply doesn't receive enough oxygen. It's like holding your breath underwater. This dangerous lack of oxygen can happen before the baby is born, during the actual birth process, or just after delivery. 🫁🚫
+        </div>
+
+        <div class="reveal-text">
+            When this happens, it is usually because the mother's blood pressure dropped too low, or something interfered with the blood flow to the baby's brain during delivery. Basically, if the baby's circulation isn't working right, or the baby can't make that first strong respiratory effort to breathe on its own, they suffer from asphyxia.
+        </div>
+
+        <div class="reveal-text">
+            To give you an idea of how common this is, it happens in about <strong>4 out of every 1,000 full-term births</strong>. However, it is much, much more common in babies who are born prematurely (preterm babies).
+        </div>
+
+        <div class="reveal-text">
+            Now, let's look at the <strong>Causes of Asphyxia</strong>.
+        </div>
+
+        <div class="reveal-text">
+            The main issue here is usually the placenta (the organ that acts like the baby's breathing tube while in the womb). If the placenta doesn't provide the fetus (the unborn baby) with enough oxygen, we get a condition called <strong>fetal hypoxia</strong>. Here are some real-life examples of things that cause this:
+            <ul class="list-disc pl-8 mt-4 space-y-2">
+                <li><strong>Prolonged labour:</strong> When the birth takes way, way too long, severely stressing the baby. ⏳</li>
+                <li><strong>Breech birth:</strong> When the baby tries to come out feet or bottom first instead of the normal head-first position.</li>
+                <li><strong>Placental abruption:</strong> When the placenta detaches from the wall too early, cutting off the oxygen supply.</li>
+                <li><strong>Maternal sedation:</strong> If the mother is heavily sedated with drugs during birth, especially with preterm infants, it can slow the baby's breathing down.</li>
+            </ul>
+        </div>
+
+        <div class="reveal-text">
+            How do doctors know if a baby is suffering from low oxygen levels? We look for <strong>Signs and Symptoms</strong>.
+        </div>
+
+        <div class="reveal-text">
+            Before birth, doctors might see meconium-stained amniotic fluid (that means the baby was so stressed out it pooped inside the womb) or a stained umbilical cord. They might also detect an abnormal heart rate or rhythm on the monitor, specifically <strong>bradycardia</strong> (which means a very, very slow heart rate), or they might find high acid levels in the baby's blood. 📉
+        </div>
+
+        <div class="reveal-text">
+            At birth, the symptoms are quite visible to everyone:
+            <ul class="list-disc pl-8 mt-4 space-y-2">
+                <li>The baby's skin might look bluish or terribly pale. 😨</li>
+                <li>The heart rate is very low.</li>
+                <li>The baby has weak muscle tone (they feel floppy like a ragdoll) and weak reflexes.</li>
+                <li>The baby's cry is very weak or totally silent. 🔇</li>
+                <li>Breathing is just gasping, or very weak.</li>
+            </ul>
+        </div>
+
+        <div class="reveal-text">
+            This brings us to the <strong>Diagnosis</strong>. How do doctors quickly measure this in the delivery room?
+        </div>
+
+        <div class="reveal-text">
+            They use a very famous scoring system called the <strong>APGAR score</strong>. It's exactly like a quick report card for the baby's health immediately after birth. There are five factors in APGAR, easily remembered by the letters:
+        </div>
+
+        <div class="custom-list reveal-text">
+            • <strong>A</strong>ppearance (Skin colour)<br>
+            • <strong>P</strong>ulse (Heart rate)<br>
+            • <strong>G</strong>rimace (Response to being poked or stimulated)<br>
+            • <strong>A</strong>ctivity (Muscle tone - are they moving around?)<br>
+            • <strong>R</strong>espiration (Breathing - are they crying loudly?)
+        </div>
+
+        <div class="reveal-text">
+            Each of these five factors gets a score of 0, 1, or 2. The best possible total score is a perfect 10. 🌟
+        </div>
+
+        <div class="reveal-text">
+            If a baby has a low APGAR score between <strong>1 to 5</strong> right after birth, or a score of <strong>3 or lower for more than 5 minutes</strong>, that is a very serious diagnosis of asphyxia. A score lower than 7 generally indicates the baby doesn't have enough oxygen. Doctors may also do a blood test, which would reveal dangerous high acid levels.
+        </div>
+
+        <div class="reveal-text">
+            Let’s talk a bit deeper about the word <strong>Hypoxia</strong>.
+        </div>
+
+        <div class="reveal-text">
+            Asphyxia is actually the most common cause of hypoxia. Hypoxia simply means a condition where the body's tissues are deprived of adequate oxygen. It usually happens when the newborn fails to breathe properly after delivery. 🚫🌬️
+        </div>
+
+        <div class="reveal-text">
+            This is extremely urgent. If asphyxia isn't quickly reversed and treated by the doctors, it will undoubtedly lead to prolonged hypoxia, potential permanent brain damage, or even death. The severity of the injury depends directly on how severe the asphyxia was and how long it lasted. ⏱️ Tiny brain cells can start getting damaged within just minutes of that initial lack of blood flow!
+        </div>
+
+        <div class="reveal-text">
+            Some specific causes of hypoxia include prematurity, cord prolapse (where the umbilical cord falls out before the baby, getting squished), cord occlusion (a knot or blockage in the cord), placental infarction (part of the placenta dying), intrauterine growth restriction (baby didn't grow well), and even maternal smoking during pregnancy. 🚬
+        </div>
+
+        <div class="reveal-text">
+            Now, there is a very tricky, secondary stage of damage called <strong>Reperfusion Injury</strong>.
+        </div>
+
+        <div class="reveal-text">
+            I want you to imagine a flooded house. When you finally pump the water out, you think everything is fine, right? But the remaining wetness causes mold to grow later. That is reperfusion injury! When the doctors finally get the blood flow returning to normal and oxygen gets back to the brain, sometimes this restoration of oxygen actually causes the previously damaged cells to release toxins, leading to a terrible second wave of injury. 🌊
+        </div>
+
+        <div class="reveal-text">
+            The final outcome varies greatly. Infants with mild asphyxia might have a full, happy recovery. But those with prolonged oxygen deprivation may face permanent injury to their brain, heart, lungs, bowels, or kidneys.
+        </div>
+
+        <div class="reveal-text">
+            Here are the potential <span class="warning">Adverse Effects</span>, especially for premature infants who are at the greatest risk:
+            <ul class="list-disc pl-8 mt-4 space-y-2 text-red-300">
+                <li>Cerebral palsy (a lifelong movement and posture disorder) 🧠</li>
+                <li>Developmental disabilities (learning delays)</li>
+                <li>ADHD (Attention Deficit Hyperactivity Disorder)</li>
+                <li>Impaired sight (vision problems) 👁️</li>
+                <li>Heart rate variations and Respiratory distress</li>
+                <li>Complete organ failure or Death 💔</li>
+            </ul>
+        </div>
+
+        <div class="reveal-text">
+            So, what is the <strong>Management</strong> plan to stop this?
+        </div>
+
+        <div class="reveal-text">
+            The absolute best method is prevention! Good management during labour and early detection of "fetal distress" (noticing the baby is unhappy before birth) are key. For example, mothers might be given an oxygen mask before delivery to boost the baby's levels inside. If the delivery is looking difficult or taking too long, a Cesarean delivery (C-section) is a perfect preventive measure.
+        </div>
+
+        <div class="reveal-text">
+            However, some cases simply can't be predicted. If a baby is born with asphyxia, doctors and nurses must resuscitate (revive) them immediately to prevent prolonged hypoxia. 🚑
+        </div>
+
+        <div class="reveal-text">
+            After birth, these babies may need ventilation (a machine breathing for them) to support their lungs. It is also crucial to keep them warm. We must heavily monitor their blood pressure and IV fluid intake to ensure oxygen is getting everywhere it needs to go. Also, doctors have to watch out for <strong>seizures</strong>, which are a very common complication of brain oxygen loss.
+        </div>
+
+        <div class="reveal-text mt-12">
+            Okay, let’s now move on to the next part of this newborn section... <span class="highlight" style="font-size: 1.5em;">Hypoglycaemia</span>! 🍬
+        </div>
+
+        <div class="reveal-text">
+            Hypoglycaemia is a condition where the amount of glucose (sugar) in the baby's blood is much lower than normal. Think of it exactly like a toy car running completely out of battery power. ⛽
+        </div>
+
+        <div class="reveal-text">
+            In the newborn period, a blood glucose level <strong>less than 40 mg/dL</strong> is generally considered abnormal. Wait, did I say less than? No, let me be specific: if it drops *below* 40 mg/dL, we get worried, BUT it is important to know that up to 14% of completely healthy babies might naturally dip just below 40 mg/dL in their first 3 days of life as their bodies adjust.
+        </div>
+
+        <div class="reveal-text">
+            Why does this low sugar happen so easily? Because newborns burn through fuel incredibly fast! They are breathing rapidly, they lose heat super easily (especially if the room is cold), and they are moving their new muscles. Glucose is their main source of energy for the first 4 to 6 hours after birth and is the absolute <strong>main fuel for the brain</strong> to work. 🧠⚡
+        </div>
+
+        <div class="reveal-text">
+            During pregnancy, the baby happily gets all its glucose directly from the mom through the placenta. Some of this sugar is stored as "glycogen" in the baby's liver, heart, and muscles. These hidden stores are vital for that crazy transition period right after birth when they aren't eating constantly yet.
+        </div>
+
+        <div class="reveal-text">
+            We should always check blood glucose on babies who are unusually small or unusually large for their age, babies who have low body temperatures, babies who seem "jittery," or babies who had a stressful delivery (like we talked about with asphyxia).
+        </div>
+
+        <div class="reveal-text">
+            Let's look at the <strong>Causes of Hypoglycaemia</strong>:
+            <ul class="list-disc pl-8 mt-4 space-y-2">
+                <li>Inadequate nutrition from the mother during pregnancy. 🥗</li>
+                <li>Cold stress (the baby simply got too cold and burned all its sugar trying to shiver and get warm). ❄️</li>
+                <li>Excess insulin production (This is super common if the mother is diabetic. The baby makes too much insulin to handle the mom's sugar, and when born, the insulin crashes the baby's own sugar levels).</li>
+                <li>Blood type incompatibility.</li>
+                <li>Birth asphyxia (the stress burns up the sugar).</li>
+                <li>Liver disease (the liver can't release the stored sugar).</li>
+            </ul>
+        </div>
+
+        <div class="reveal-text">
+            The <span class="warning">Adverse Effects</span> of low blood sugar in a baby include:
+            <ul class="list-disc pl-8 mt-4 space-y-2">
+                <li>Tremors, jitteriness, and irritability (they shake like they are shivering). 〰️</li>
+                <li>Exaggerated Moro reflex (this is their startle reflex; they get jump-scared very easily).</li>
+                <li>High-pitched cry. 🔊</li>
+                <li>Lethargy (being incredibly sleepy with absolutely zero energy) or hypotonia (floppy muscles).</li>
+                <li>Cyanosis (turning blue) or Apnoea (literally forgetting to breathe).</li>
+                <li>Refusal to feed. 🍼🚫</li>
+            </ul>
+        </div>
+
+        <div class="reveal-text">
+            Next, we’ll look at the <strong>Management</strong>. How do we fix this low battery?
+        </div>
+
+        <div class="reveal-text">
+            First, we screen high-risk infants. This includes babies whose mothers had uncontrolled diabetes, babies who are very large (weighing more than <strong>3,969g</strong>) or very small (weighing less than <strong>2,608g</strong>), premature babies, or those with low APGAR scores.
+        </div>
+
+        <div class="reveal-text">
+            Specific treatment depends on the baby's age and health, but here is the general, step-by-step protocol doctors follow:
+        </div>
+
+        <div class="reveal-text">
+            The absolute first option is usually <strong>early feeding</strong> of a rapid-acting glucose source, like a simple glucose/water mixture or baby formula. Just give them some fuel! 🍼
+        </div>
+
+        <div class="reveal-text">
+            However, if they need an IV (a sugar drip directly into their veins), we have very strict rules:
+        </div>
+
+        <div class="custom-list reveal-text">
+            <span class="highlight">During the first 4 hours of life:</span><br><br>
+            • If the glucose is <strong>less than 40 mg/dL</strong> AND the baby has symptoms (like shaking or turning blue) ➡️ <strong>Immediate IV-fluid therapy.</strong> 💉 No waiting.<br><br>
+            • If the baby is <em>asymptomatic</em> (acting totally normal with no symptoms) but their glucose is <strong>less than 25 mg/dL</strong> ➡️ Feed them immediately and check again in one hour. If it's <em>still</em> less than 25 mg/dL after eating ➡️ <strong>Immediate IV-fluid therapy.</strong>
+        </div>
+
+        <div class="custom-list reveal-text">
+            <span class="highlight">Between 4 and 24 hours of life (the rules change slightly!):</span><br><br>
+            • Any glucose level <strong>less than 40 mg/dL</strong> with symptoms ➡️ <strong>Immediate IV-fluid therapy.</strong><br><br>
+            • If asymptomatic and glucose is <strong>less than 35 mg/dL</strong> ➡️ Feed them and check in 1 hour. If it remains less than 35 mg/dL ➡️ <strong>Immediate IV-fluid therapy.</strong>
+        </div>
+
+        <!-- Neonatal Jaundice -->
+        <div id="neonatal-jaundice" class="reveal-text mt-16 border-t border-gray-700 pt-12">
+            Okay, let’s now dive into another very important topic in newborn care called <span class="highlight" style="font-size: 1.5em;">Neonatal Jaundice</span>. 👶
+        </div>
+
+        <div class="reveal-text">
+            Imagine you see a newborn baby, and instead of their skin looking pink or brown, it looks a little bit yellow. 🟡 That yellow pigmentation of the skin and the whites of their eyes (the conjunctival membranes) is what doctors call <strong>Jaundice</strong>.
+        </div>
+
+        <div class="reveal-text">
+            So, why does this happen? 🤔
+        </div>
+
+        <div class="reveal-text">
+            Well, inside our blood, we have red blood cells. When these old red blood cells break down, the haemoglobin inside them changes into a kind of "trash" substance called <span class="highlight">bilirubin</span>. Normally, the liver acts exactly like a giant recycling plant 🏭 and safely removes this bilirubin from the body.
+        </div>
+
+        <div class="reveal-text">
+            However, if the recycling plant is slow and there is <strong>excess bilirubin</strong> floating around in the blood, it starts to tint the baby's skin, causing that yellow colour. We call this build-up of bilirubin <span class="highlight">hyperbilirubinemia</span>.
+        </div>
+
+        <div class="reveal-text">
+            It is actually very common! It is estimated that over <strong>50% of all newborns</strong> will develop some amount of jaundice during their very first week of life.
+        </div>
+
+        <div class="reveal-text">
+            Okay, let’s look at the symptoms so we can spot it easily. 👀
+        </div>
+
+        <div class="reveal-text">
+            The most common and obvious symptom is the yellow colouring of the baby’s skin. Usually, this starts on the face 😶 and then slowly moves its way down the body. The baby might also have poor feeding 🍼 or seem very tired and sluggish (lethargy).
+        </div>
+
+        <div class="reveal-text">
+            The <em>timing</em> of when this yellow colour appears is actually a huge clue for the doctor's diagnosis! 🕵️‍♀️
+        </div>
+
+        <div class="reveal-text">
+            If the baby was born at full term, the bilirubin level usually peaks (reaches its highest point) at <strong>3 to 5 days</strong> after birth. If the baby is preterm (born early), the recycling plant is even slower, so it peaks later, at <strong>5 to 7 days</strong>.
+        </div>
+
+        <div class="reveal-text">
+            Now, usually, low levels of bilirubin are not a big worry. But here is the danger zone: ⚠️
+        </div>
+
+        <div class="reveal-text">
+            If there are incredibly large amounts of bilirubin in the blood, it can circulate all the way to the sensitive tissues in the brain. This can cause severe seizures and permanent brain damage. We call this extremely dangerous condition <span class="warning">Kernicterus</span>. 🧠💥
+        </div>
+
+        <div class="reveal-text">
+            Okay, let’s now move on to the different <strong>Types of Jaundice</strong>. There are three main ones you need to know:
+        </div>
+
+        <div class="custom-list reveal-text">
+            1️⃣ <strong>Physiologic Jaundice:</strong> <br>Think of this as the completely "normal" response. The baby’s liver is just learning how to work and excrete bilirubin outside the womb, so it’s a bit slow in the first few days. This type appears safely <strong>after 24 hours</strong> of life and usually goes away on its own without any treatment. 👍
+        </div>
+
+        <div class="custom-list reveal-text">
+            2️⃣ <strong>Pathologic Jaundice:</strong> <br>This is the "bad" kind. It happens because of something abnormal, like the massive breakdown of red blood cells due to <span class="highlight">Rh disease</span> (which is when the mother's and baby's blood types fight each other/maternal-fetal incompatibility), too many red blood cells to begin with (polycythemia), an infection, or actual liver problems. 🤒<br><br>
+            Crucially, Pathologic Jaundice occurs <strong>within the first 24 hours</strong> of life. ⏰ It means something is wrong right away and it needs medical help! It can be caused by things like Neonatal hypoxia (lack of oxygen), congenital heart disease, or even a blocked intestine where the poop can't get out.
+        </div>
+
+        <div class="custom-list reveal-text">
+            3️⃣ <strong>Breast Milk Jaundice:</strong> <br>About 2% of breastfed babies get this. It happens a bit later, <strong>after the first week</strong>. It usually just needs careful monitoring by the doctor and should resolve on its own. 🤱
+        </div>
+
+        <div class="reveal-text">
+            Let’s quickly list the main <strong>Causes of Neonatal Jaundice</strong> so we have the full picture: 📋
+            <ul class="list-disc pl-8 mt-4 space-y-2">
+                <li>🔹 Prematurity (born too early)</li>
+                <li>🔹 Maternal-fetal incompatibility (blood types clashing)</li>
+                <li>🔹 Cephalhaematoma (a bruise or bleeding under the baby's scalp from a hard birth)</li>
+                <li>🔹 Sepsis (a deep infection in the blood)</li>
+                <li>🔹 Erythroblastosis fetalis (a big medical word for severe blood type clashing causing cells to break)</li>
+                <li>🔹 Areas of bruising on the body</li>
+                <li>🔹 Feeding problems (if they aren't eating, they aren't pooping the bilirubin out!)</li>
+                <li>🔹 Cold stress ❄️</li>
+            </ul>
+        </div>
+
+        <div class="reveal-text">
+            Now that we understand the causes, let’s talk about <strong>Investigation</strong>. We need to look at the exact numbers. 🔢
+        </div>
+
+        <div class="reveal-text">
+            We figure this out by doing a <strong>Serum Blood Test</strong>. 💉
+        </div>
+
+        <div class="reveal-text">
+            In a normal adult, the total bilirubin level is very low: 0.3 to 1.0 mg/dl. But for a newborn, the stress of birth makes it naturally higher. Normally, it should be under <strong>5 mg/dl</strong>, but because so many babies have that normal physiologic jaundice, seeing levels temporarily above 5 mg/dl is common.
+        </div>
+
+        <div class="reveal-text">
+            Generally, if the total bilirubin is above <strong>1.9 mg/dl</strong>, it is officially considered elevated. The normal range for <em>total</em> bilirubin is 0.3 to 1.9 mg/dl. For <em>direct</em> (also called conjugated) bilirubin, it should be nearly zero: 0 to 0.3 mg/dl.
+        </div>
+
+        <div class="reveal-text">
+            Let’s now dive into <strong>Management</strong>. How do we treat this yellow tint? 🏥
+        </div>
+
+        <div class="reveal-text">
+            Treatment totally depends on the cause, the exact bilirubin level, the baby's age in hours, and their health history. Mild jaundice often disappears perfectly on its own in 2 or 3 weeks. 🌱
+        </div>
+
+        <div class="reveal-text">
+            However, for moderate or severe jaundice, the baby may need to stay in the hospital. The main goal of the doctors is simple: keep that bilirubin from hitting those dangerous levels that cause brain damage!
+        </div>
+
+        <div class="reveal-text">
+            Here are the key <strong>Nursing Interventions</strong> we perform: 👩‍⚕️
+            <ul class="list-disc pl-8 mt-4 space-y-2">
+                <li>✅ Identifying infants who are at risk early.</li>
+                <li>✅ Frequent nursing (feeding) to keep the baby hydrated and help them poop out the bilirubin.</li>
+                <li>✅ Maintaining thermoregulation (keeping the baby perfectly warm).</li>
+                <li>✅ <strong>Phototherapy</strong> (Special Light therapy). 💡</li>
+                <li>✅ Using a fiber optic blanket.</li>
+                <li>✅ Exchange transfusion (only for very severe cases).</li>
+                <li>✅ Treating any underlying infection or condition.</li>
+            </ul>
+        </div>
+
+        <div class="reveal-text">
+            Let’s zoom in on <strong>Phototherapy</strong> because it is very, very important. 💡
+        </div>
+
+        <div class="reveal-text">
+            We don't just guess when to use the lights. We start phototherapy based on strict bilirubin numbers: <br>
+            👉 If it is at or above <strong>15 mg/dl</strong> for infants who are 25-48 hours old.<br>
+            👉 If it is at or above <strong>18 mg/dl</strong> for infants who are 49-72 hours old.<br>
+            👉 If it is at or above <strong>20 mg/dl</strong> for older infants (greater than 72 hours).
+        </div>
+
+        <div class="reveal-text">
+            So, how does this magic light work? It uses special <strong>blue wavelengths of light</strong>. 🔵 The baby’s skin and blood absorb this light. Like a magic eraser, the light changes the toxic, unconjugated bilirubin into safe, water-soluble "photo-isomers."
+        </div>
+
+        <div class="reveal-text">
+            Basically, it turns the toxic trash into a form that the baby can easily pee or poop right out into their diaper without needing their lazy liver to process it first! 🚽
+        </div>
+
+        <div class="reveal-text">
+            Once we start the lights, we must check the blood levels again in 12–18 hours. Babies usually stay under the lights for around 48 hours or sometimes longer. ⏱️
+        </div>
+
+        <div class="reveal-text">
+            For the absolute best results, nurses place four special blue bulbs centrally above the baby and fluorescent tubes on the side. The lights should be positioned exactly <strong>15 to 20 cm</strong> away from the baby. 📏
+        </div>
+
+        <div class="reveal-text">
+            To make sure the magic light hits as much skin as humanly possible, the baby should be completely naked 👶—except for a diaper and <strong>special eye shields</strong> to protect their sensitive eyes from the bright lights! 🕶️ For double power, we can even put a glowing fiber-optic pad underneath the baby's back.
+        </div>
+
+        <div class="reveal-text">
+            Are there side effects? Generally, phototherapy is extremely safe. 👍 But, potential tiny problems include:
+            <ul class="list-disc pl-8 mt-4 space-y-2">
+                <li>🔸 A temporary rash or a slight tan.</li>
+                <li>🔸 Loose stools (runny poop as the bilirubin exits).</li>
+                <li>🔸 Dehydration (they get thirsty under the warm lights).</li>
+                <li>🔸 Retinal damage to the eye (but ONLY if the eye shields fall off!).</li>
+                <li>🔸 Thermoregulatory instability (they might get a little too hot or cold).</li>
+            </ul>
+        </div>
+
+        <div class="reveal-text">
+            Also, because the treatment is continuous, it can be very hard on the family emotionally because it separates the baby from the parents' arms. 😢
+        </div>
+
+        <div class="reveal-text">
+            <strong>Warning:</strong> There is one time we do NOT use phototherapy. The only time we skip it is for <em>conjugated hyperbilirubinemia</em> (which happens with true liver disease). If doctors accidentally use the lights then, the baby's skin can turn a strange, dark grayish-brown color. We call this <span class="warning">Bronze Baby Syndrome</span>. 🥉
+        </div>
+
+        <div class="reveal-text">
+            At this point, it’s important to consider <strong>Evaluation</strong>. How do we know if the treatment is working? 📉
+        </div>
+
+        <div class="reveal-text">
+            With intensive lights, the bilirubin number should drop by 1 to 2 mg/dl within just 4-6 hours. It tends to drop a little slower in breastfed babies than in formula-fed ones.
+        </div>
+
+        <div class="reveal-text">
+            We usually turn the lights off and stop phototherapy when the level falls safely below <strong>15 mg/dl</strong>. We don't usually need to keep them in the hospital just to watch for a "rebound" (the levels bouncing back up) because the average rebound is very small (less than 1 mg/dl).
+        </div>
+
+        <div class="reveal-text">
+            Finally, let's look at the "heavy duty" emergency option: <strong>Exchange Transfusion</strong>. 🩸
+        </div>
+
+        <div class="reveal-text">
+            This is the absolute fastest way to lower bilirubin, but it is rarely needed if phototherapy works well. Basically, doctors safely remove the baby's blood (which is full of the bad antibodies and damaged cells) and slowly replace it with fresh, healthy donor blood. 🔄
+        </div>
+
+        <div class="reveal-text">
+            We only do this major step if:<br>
+            🚨 There is severe anemia (very low blood count).<br>
+            🚨 The bilirubin is rising super, super fast (greater than 1 mg/dl every single hour).<br>
+            🚨 Intensive phototherapy fails completely.
+        </div>
+
+        <div class="reveal-text">
+            However, this procedure is risky. Complications can include a dangerous air embolism (an air bubble in the blood), infection, or even death. So, we always try to exhaust our phototherapy light efforts first! 🙏
+        </div>
+
+        <!-- Overview of Infertility -->
+        <div id="infertility-overview" class="reveal-text mt-16 border-t border-gray-700 pt-12">
+            Now that we understand newborn jaundice, let’s move on to a completely different but equally fascinating medical topic: an <span class="highlight" style="font-size: 1.5em;">Overview of Infertility</span>. 🌱
+        </div>
+
+        <div class="reveal-text">
+            We are going to break this down step-by-step so you can understand exactly how making a baby works, why it sometimes doesn't happen, and what doctors can do to help.
+        </div>
+
+        <div class="reveal-text">
+            So, let's dive into the definition first. What exactly do doctors mean when they say "Infertility"? 🤔
+        </div>
+
+        <div class="reveal-text">
+            Simply put, infertility is the <span class="highlight">failure to conceive</span> (which means the failure to get pregnant) after at least one full year of regular, unprotected sexual intercourse. That means a couple has been trying naturally for 12 months without using any contraception to stop a baby.
+        </div>
+
+        <div class="reveal-text">
+            However, there is a small, very important rule about age here! ⏳ If the woman trying to get pregnant is <strong>under 35 years old</strong>, doctors wait for that full 12 months of trying before calling it infertility. But, if the woman is <strong>35 years or older</strong>, we diagnose it and step in to help after just 6 months of trying. This is because a woman's biological time becomes more precious as she ages.
+        </div>
+
+        <div class="reveal-text">
+            Now, infertility usually falls into two distinct categories:
+        </div>
+
+        <div class="custom-list reveal-text">
+            1️⃣ <strong>Primary Infertility:</strong> This refers to couples who have <em>never, ever</em> achieved a pregnancy before. Not even once in their lives.
+        </div>
+
+        <div class="custom-list reveal-text">
+            2️⃣ <strong>Secondary Infertility:</strong> This implies that the couple has successfully had at least one previous conception in the past (maybe they already have a child), but are now struggling to conceive again.
+        </div>
+
+        <div class="reveal-text">
+            Okay, let’s now move on to how common this actually is. Is it rare? 📊
+        </div>
+
+        <div class="reveal-text">
+            Not at all! About <strong>10–15%</strong> of married couples of reproductive age are infertile. Interestingly, while the actual biological percentage of people with this issue has stayed the exact same over the years, the number of visits to doctors for it has <em>tripled</em> over the last 20 years!
+        </div>
+
+        <div class="reveal-text">
+            Why the sudden massive increase in hospital visits? Well, we jokingly call this the <span class="highlight">"infertility epidemic."</span> It is largely attributed to two modern things: people are choosing to wait longer to have kids (postponing childbearing until they are older), and health insurance companies are finally covering expensive fertility therapy more often, so people seek medical help much more readily!
+        </div>
+
+        <div class="reveal-text">
+            Now that we understand the basics, let’s talk about the <strong>Causes of Infertility</strong>. We can split these evenly into Female causes and Male causes. 👫
+        </div>
+
+        <div class="reveal-text">
+            Let's look at the <span class="sub-accent">Female Causes</span> first, which account for about 50% of all cases.
+        </div>
+
+        <div class="reveal-text">
+            The first major issue for women is <strong>Ovarian Factors</strong> (which makes up 20% of cases). This basically means there are issues with the woman's eggs or the process of ovulation (releasing the egg). 🥚
+        </div>
+
+        <div class="reveal-text">
+            This could be caused by:
+            <ul class="list-disc pl-8 mt-4 space-y-2">
+                <li>🔸 <strong>Ovulatory dysfunction:</strong> The ovaries simply aren't releasing eggs properly on schedule.</li>
+                <li>🔸 <strong>Polycystic Ovarian Syndrome (PCOS):</strong> A very common condition causing chronic anovulation (which means the ovaries almost never release eggs regularly).</li>
+                <li>🔸 <strong>Premature Ovarian Insufficiency:</strong> The ovaries get tired and stop working much earlier than normal age.</li>
+                <li>🔸 <strong>Hypothalamic Amenorrhoea:</strong> A condition where the brain (the boss) forgets to send the right chemical signals down to the ovaries to tell them to work.</li>
+            </ul>
+        </div>
+
+        <div class="reveal-text">
+            How do doctors spot this? First, they look at the <strong>History</strong>. The patient might complain of secondary amenorrhea (her period completely stopped) or she might have very irregular menses.
+        </div>
+
+        <div class="reveal-text">
+            During a <strong>Physical Examination</strong>, the doctor might see signs like obesity, hirsutism (which is excess hair growth, like getting a beard), galactorrhea (producing breast milk when she isn't even pregnant), or she might have a very lean body habitus (being too skinny, which relates to those brain/hypothalamic issues).
+        </div>
+
+        <div class="reveal-text">
+            To be 100% sure, we do <strong>Screening Tests</strong>. 🧪 We confirm ovulation by checking if her periods are predictably normal (happening every 21–35 days). We can use urinary kits (like a pregnancy test, but it detects the LH surge, which is a hormone spike that happens right before an egg pops out), we can record her daily basal body temperature, or we can check her progesterone hormone levels in a blood test.
+        </div>
+
+        <div class="reveal-text">
+            We also assess her <span class="highlight">"Ovarian Reserve"</span> (which is a fancy way of counting how many good eggs she has left in her basket) using tests like day 3 FSH, estradiol, antimüllerian hormone (AMH), or a clomiphene challenge test.
+        </div>
+
+        <div class="reveal-text">
+            <strong>Treatment?</strong> Usually, if the eggs won't pop out, we use "Ovulation Induction"—which means giving the woman special medicine to kickstart her ovaries!
+        </div>
+
+        <div class="reveal-text">
+            Next, we’ll look at <strong>Tubal and Peritoneal Factors</strong> (another 20% of cases). 🛣️ I want you to think of the fallopian tubes as the only highway for the egg to travel on. If the road is blocked with a traffic jam, the egg can never meet the sperm!
+        </div>
+
+        <div class="reveal-text">
+            This highway blockage could be caused by:
+            <ul class="list-disc pl-8 mt-4 space-y-2">
+                <li>🔸 Pelvic adhesions (sticky scar tissue inside the tummy that glues things together).</li>
+                <li>🔸 Endometriosis (a painful condition where the lining of the uterus grows outside where it doesn't belong).</li>
+                <li>🔸 Prior ruptured ectopic pregnancy (a pregnancy that burst in the tube).</li>
+                <li>🔸 Prior tubal or pelvic surgery leaving scars.</li>
+            </ul>
+        </div>
+
+        <div class="reveal-text">
+            <strong>Note:</strong> A tubal obstruction (blockage) can be clearly seen using a special dye test called an HSG or during a camera surgery called laparoscopy.
+        </div>
+
+        <div class="reveal-text">
+            In her medical <strong>History</strong>, a prior pelvic infection or an ectopic pregnancy suggests she might have highway damage. If the patient has incredibly painful periods (secondary dysmenorrhea) or chronic pelvic pain, we strongly suspect endometriosis. However, surprisingly, more than 50% of patients with blocked tubes have absolutely no identifiable risk factors! They feel perfectly fine.
+        </div>
+
+        <div class="reveal-text">
+            On <strong>Physical Exam</strong>, if the doctor feels a retroverted fixed uterus (meaning the womb is tilted backwards and glued stuck) or nodularity (weird bumps) deep in the pelvis, these are classic signs of endometriosis.
+        </div>
+
+        <div class="reveal-text">
+            What <strong>Screening Tests</strong> do we use to check the highway? 🕵️‍♀️
+            <ul class="list-disc pl-8 mt-4 space-y-2">
+                <li>1. <strong>Hysterosalpingogram (HSG):</strong> Doctors carefully inject a safe, radio-opaque dye through the cervix directly into the uterus while taking an X-ray. We watch the screen to see if the dye smoothly spills out the ends of the tubes into the tummy (the peritoneal cavity). This perfectly checks if the tubes are open (we call this patency) and it also looks for physical defects inside the uterus like polyps or fibroids.</li>
+                <li>2. <strong>Saline Sonohysterogram:</strong> A newer, gentle method using saltwater fluid and an ultrasound wand (an example is a brand called FemVue).</li>
+                <li>3. <strong>Laparoscopy:</strong> This is the <span class="highlight">"Gold Standard"</span> diagnostic test! It involves making a tiny keyhole surgery to insert a small camera and look directly inside her tummy. It’s the absolute best way to see tiny adhesions or endometriosis.</li>
+            </ul>
+        </div>
+
+        <div class="reveal-text">
+            <strong>Treatment:</strong> Doctors might do delicate tubal surgery (called a tuboplasty) to try and fix the broken tubes, or they might skip the highway entirely and go straight to IVF (In Vitro Fertilization, where the egg and sperm meet in a lab).
+        </div>
+
+        <div class="reveal-text">
+            Let’s now dive into <strong>Cervical Factors</strong> (which make up 10%). The cervix is the front doorway to the uterus. 🚪 If the door is locked, the sperm can't get in!
+        </div>
+
+        <div class="reveal-text">
+            This could be caused by cervical stenosis (the doorway is too narrow or glued shut) or cervicitis (a bad infection at the door). In the history, we look for prior surgery on the cervix or if she was exposed to a drug called DES while she was a baby in her own mother's womb.
+        </div>
+
+        <div class="reveal-text">
+            <strong>Screening Tests?</strong> To be honest, none are very reliable anymore. There used to be a test called the "postcoital test" to check how well the sperm swims in the cervical mucus after sex, but it is no longer standard care because it’s just not very accurate.
+        </div>
+
+        <div class="reveal-text">
+            <strong>Treatment:</strong> Usually, we do IUI (Intrauterine Insemination)—which is a simple procedure where we take the sperm and place it directly inside the uterus, completely bypassing the locked cervical door!
+        </div>
+
+        <div class="reveal-text">
+            At this point, it’s highly important to consider the <span class="sub-accent">Male Causes</span> (which account for 35% of cases). 👨 It's definitely not just about the women!
+        </div>
+
+        <div class="reveal-text">
+            The most common cause for men is <strong>Idiopathic Oligospermia</strong>. "Idiopathic" is a doctor word meaning 'we honestly don't know why,' and "Oligospermia" means 'very low sperm count.'
+        </div>
+
+        <div class="reveal-text">
+            Other male causes include:
+            <ul class="list-disc pl-8 mt-4 space-y-2">
+                <li>🔹 <strong>Varicocele:</strong> Swollen, enlarged veins in the scrotum (exactly like having varicose veins in your legs, but down there). This makes the area too hot for sperm!</li>
+                <li>🔹 <strong>Ductal Obstruction:</strong> A physical blockage in the tubes after a bad infection or after a vasectomy surgery.</li>
+                <li>🔹 <strong>Delivery failure:</strong> An anatomy issue like Hypospadias (where the opening is in the wrong spot) or impotence (inability to perform).</li>
+            </ul>
+        </div>
+
+        <div class="reveal-text">
+            <strong>History check:</strong> We ask the man heavily about any past testicular injury, infections, chemotherapy for cancer, past surgery, or bad lifestyle habits like tobacco or recreational drug use.
+        </div>
+
+        <div class="reveal-text">
+            <strong>Physical Exam:</strong> Doctors physically check for that varicocele swelling, undescended testes (called cryptorchidism, where the testicles never dropped down), or shrunken (atrophic) testicles.
+        </div>
+
+        <div class="reveal-text">
+            <strong>Screening Test:</strong> The absolute primary test for men is the <span class="highlight">Semen Analysis</span>. The man must abstain from ejaculation (no sex) for exactly 2–3 days before providing a sample in a cup. If the lab looks at the sample and it looks abnormal (it has a low count, poor movement/motility, or weird alien shapes/morphology), we don't panic yet! We always repeat the test 4 weeks later to be sure.
+        </div>
+
+        <div class="reveal-text">
+            <strong>Treatment:</strong> A man might get surgery to fix a varicocele, or the couple might use IUI or IVF. Sometimes, if the sperm are very weak, we use an amazing procedure called ICSI (where doctors manually inject a single, healthy sperm directly into the egg using a microscopic needle).
+        </div>
+
+        <div class="reveal-text">
+            Finally, let’s talk about the last category: <strong>Unexplained (Idiopathic) Infertility</strong> (10–15% of cases). 🤷‍♂️
+        </div>
+
+        <div class="reveal-text">
+            This happens when the female patient is ovulating perfectly normally, her ovarian egg reserve is great, her tubes are wide open (she had a normal HSG test), and the male's semen analysis is completely normal. The physical exams are also totally normal. Basically, everything looks 100% perfect on paper, but pregnancy still isn't happening. It's a mystery!
+        </div>
+
+        <div class="reveal-text">
+            <strong>Treatment:</strong> For this, we try ovulation induction (superovulation to make extra eggs) combined with IUI or IVF to give them the absolute best statistical chance.
+        </div>
+
+        <div class="reveal-text">
+            <strong>Prognosis (The Outlook):</strong> There is very good news here! About <strong>60%</strong> of couples with unexplained infertility who receive <em>no medical treatment at all</em> will actually conceive naturally on their own within 3–5 years! Sometimes it just takes extra time.
+        </div>
+
+        <div class="reveal-text">
+            Before we wrap up, just a quick note on <span class="warning">Risk Factors</span>. ⚠️
+        </div>
+
+        <div class="reveal-text">
+            Fecundability (which is the biological ability to get pregnant easily) begins to slowly decline after a woman reaches age <strong>28</strong>. However, it declines at a much, much more rapid rate after she turns age <strong>35</strong>. Also, cigarette smoking, recreational drugs, and certain toxic environmental exposures drastically decrease fertility rates for both men and women.
+        </div>
+
+        <!-- Assisted Reproduction -->
+        <div id="assisted-reproduction" class="reveal-text mt-16 border-t border-gray-700 pt-12">
+            Now that we understand why infertility happens, let's talk about the incredible ways doctors can fix it! We are going to explore a truly fascinating area of medicine called <span class="highlight" style="font-size: 1.5em;">Assisted Reproduction</span>. 🔬
+        </div>
+
+        <div class="reveal-text">
+            Put simply, this is how science steps in to help create life when nature needs a little nudge.
+        </div>
+
+        <div class="reveal-text">
+            So, let's start with the basics. What exactly is <strong>Assisted Reproductive Technology</strong>, or <strong>ART</strong> for short?
+        </div>
+
+        <div class="reveal-text">
+            I want you to imagine ART as a medical helping hand. It involves the direct handling and manipulation of <strong>oocytes</strong> (that’s the fancy medical word for a woman's eggs) and sperm. 🥚🌱 The main goal here is to facilitate optimal fertilization—getting the sperm and egg to meet perfectly—to maximize the absolute highest probability of achieving a successful pregnancy.
+        </div>
+
+        <div class="reveal-text">
+            Okay, let's now move on to how we classify these technologies.
+        </div>
+
+        <div class="reveal-text">
+            The biggest star of the show, the absolute paradigm of ART procedures, is <strong>In Vitro Fertilization (IVF)</strong>. You’ve probably heard of that one!
+        </div>
+
+        <div class="reveal-text">
+            There are a few other examples, like <em>gamete intrafallopian transfer (GIFT)</em> or <em>zygote intrafallopian transfer (ZIFT)</em>, but to be completely honest with you, these older techniques are rarely used nowadays. IVF is really the main player here. 🏆
+        </div>
+
+        <div class="reveal-text">
+            Let’s talk a little bit about history and numbers. 📅
+        </div>
+
+        <div class="reveal-text">
+            The very first baby ever conceived by IVF was delivered a long time ago, way back in <strong>1978</strong>. That was a huge historic moment! Since that birth, ART has undergone incredibly rapid growth. To give you an idea of how common this is now, there are over <strong>125,000 IVF cycles initiated in the USA annually</strong>. That is a lot of potential babies! 👶
+        </div>
+
+        <div class="reveal-text">
+            So, what is the specific goal of IVF? It’s a bit of a balancing act. We want to <strong>maximize the chance of a successful pregnancy</strong>, but at the exact same time, we want to <strong>minimize the risk of multiple gestations</strong> (like having twins, triplets, or more). We want a healthy baby, not necessarily a litter of babies all at once! 👯‍♂️
+        </div>
+
+        <div class="reveal-text">
+            Fun fact: "In Vitro" means "in glass." IVF is usually performed in little glass or plastic Petri dishes. 🧫 It’s literally life beginning in a dish.
+        </div>
+
+        <div class="reveal-text">
+            Now that we understand what IVF is, let’s talk about <strong>Patient Selection</strong>. Who actually gets this treatment?
+        </div>
+
+        <div class="reveal-text">
+            Originally, IVF was developed just for women with <strong>tubal factor infertility</strong>—meaning their fallopian tubes were blocked or damaged (the highway was broken!). But today? It is widely utilized for several infertility conditions that haven't been successfully treated with other simpler methods.
+        </div>
+
+        <div class="reveal-text">
+            When doctors are deciding if a patient should do IVF, the <strong>female's age</strong> is usually the most predictive factor for success. ⏳
+        </div>
+
+        <div class="reveal-text">
+            Most IVF programs limit traditional treatment to women aged up to exactly <strong>43.9 years</strong>. Why? Because menopause sets a natural biological barrier to conceiving. However, science is amazing—IVF has allowed women to become pregnant even in their <strong>50s and 60s</strong> by using something called <strong>donor egg IVF</strong> (using a younger woman's eggs)! 🤯
+        </div>
+
+        <div class="reveal-text">
+            Doctors also look at specific hormone levels to check the "ovarian reserve" (checking the fuel gauge to see how many good eggs are left). If a woman has a <strong>serum follicle-stimulating hormone (FSH) level > 10 mIU/mL</strong> and/or an <strong>estradiol level > 80 pg/mL</strong> specifically checked on day 3 of her menstrual cycle, this is usually indicative of a diminished (low) ovarian reserve. It basically means her ovaries might not respond well to stimulation.
+        </div>
+
+        <div class="reveal-text">
+            In cases where a woman has significantly diminished ovarian reserve (regardless of what her age is), or medical conditions like <strong>premature ovarian insufficiency</strong>, or genetic conditions where she was traditionally considered totally sterile (like <strong>Turner syndrome</strong> or <strong>ovarian dysgenesis</strong>), doctors may skip her eggs entirely and recommend <strong>IVF with donor oocytes</strong>.
+        </div>
+
+        <div class="reveal-text">
+            Let’s now dive into the actual step-by-step process itself, starting with <strong>Ovarian Stimulation</strong>. 💉
+        </div>
+
+        <div class="reveal-text">
+            We need eggs to make this work. Although we could just use an unstimulated "natural cycle" (waiting for the body to drop one egg) or use a mild drug like Clomiphene, these methods are less costly but... they don't give us many eggs. Few eggs mean very low success rates. So, these simple techniques are rarely used in IVF.
+        </div>
+
+        <div class="reveal-text">
+            Instead, doctors use <strong>Controlled Ovarian Hyperstimulation</strong>. The main goal? To maximize the retrieval of <em>multiple</em> mature oocytes all at once. We want a massive, good harvest of eggs! 🌾
+        </div>
+
+        <div class="reveal-text">
+            Here is how a typical hyperstimulation cycle works:
+        </div>
+
+        <div class="custom-list reveal-text">
+            It is initiated by administering a special medicine called a <strong>GnRH agonist</strong> (like <em>leuprolide acetate</em> or <em>nafarelin acetate</em>). Think of this drug as a strict traffic cop. This is usually done in the late luteal phase of the cycle or while the patient is taking regular birth control pills. 💊<br><br>
+            Why do we do this? The GnRH agonist traffic cop completely prevents premature ovulation (we don't want the eggs releasing and dropping too early before we can catch them!), it decreases the chance of the cycle being cancelled, and ultimately increases the number of successful pregnancies per cycle.
+        </div>
+
+        <div class="custom-list reveal-text">
+            Next, to get the follicles (the little sacs holding the eggs) growing big and strong, we give daily intramuscular (IM) injections of special hormones called <strong>rFSH</strong> and <strong>hMG</strong>. Think of these as super-fertilizers! 📈
+        </div>
+
+        <div class="reveal-text">
+            We monitor the ovaries very closely with ultrasounds. Once we achieve "adequate" stimulation—which medically means we can see at least <strong>three lead follicles that are > 16–18 mm in diameter</strong> (about the size of small grapes) AND the woman's serum estradiol hormone level is <strong>≥ 600 pg/mL</strong>—it is time to pull the trigger!
+        </div>
+
+        <div class="reveal-text">
+            A <strong>human chorionic gonadotropin (hCG)</strong> trigger shot is given. This acts exactly as a substitute for the body's natural LH surge (like a starting gun for a race). It tells the eggs: "Okay, get ready to finally mature and ovulate!" It promotes the final maturation of the oocytes so we can retrieve them.
+        </div>
+
+        <div class="reveal-text">
+            ⚠️ Note: Even with all this medicine, about <strong>5–10%</strong> of IVF cycles are sadly cancelled because the ovaries just don't respond well enough to the drugs to make it worth continuing.
+        </div>
+
+        <div class="reveal-text">
+            Okay, the eggs are ready. Let’s talk about <strong>Oocyte Retrieval</strong>. How do we get them out? 🎣
+        </div>
+
+        <div class="reveal-text">
+            This procedure is performed exactly <strong>35–37 hours</strong> after that hCG trigger shot was given. Doctors use an <strong>ultrasound-guided transvaginal</strong> approach. They use a very thin needle attached to a gentle vacuum to suction the eggs out of the follicles while she is asleep.
+        </div>
+
+        <div class="reveal-text">
+            Generally, the number of eggs we manage to harvest correlates exactly to the number of follicles we saw on the screen that were bigger than 12 mm. Once they are safely out, we evaluate them under a microscope to make sure they are mature.
+        </div>
+
+        <div class="reveal-text">
+            Now comes the absolute magic moment: <strong>Fertilization</strong>. ✨
+        </div>
+
+        <div class="reveal-text">
+            On the exact same day we get the eggs, we also collect the semen from the male. The sperm are "washed" (cleaned up in the lab to get only the strongest swimmers) and incubated in a special medium.
+        </div>
+
+        <div class="reveal-text">
+            About <strong>four hours</strong> after we retrieve the eggs from the mother, we introduce them to the sperm. We add a massive amount—about <strong>25,000–50,000 motile (swimming) sperm</strong>—to each little dish containing a single egg. It’s like throwing a giant private party for fertilization!
+        </div>
+
+        <div class="reveal-text">
+            We wait patiently until <strong>eighteen hours</strong> after insemination to check the dish under a microscope. We are specifically looking for the presence of <strong>two pronuclei</strong> (two tiny dots inside)—this is the visual, scientific proof that fertilization actually happened and the DNA combined! Typically, mature oocytes have a successful fertilization rate of <strong>50–70%</strong>.
+        </div>
+
+        <div class="reveal-text">
+            Those that fertilize normally become precious embryos. We keep them in a warm culture medium and watch them grow. If we have extra, high-quality embryos left over after the procedure is done, they can be <strong>cryopreserved</strong> (safely frozen in time) for later use. ❄️
+        </div>
+
+        <div class="reveal-text">
+            At this point, it’s important to consider <strong>Embryo Culture and Transfer</strong>. How do we put them back?
+        </div>
+
+        <div class="reveal-text">
+            The fertilized eggs sit in their growth medium and are usually examined daily by the scientists until <strong>Day 3</strong>.
+        </div>
+
+        <div class="reveal-text">
+            An embryologist—the specialist scientist of the cells—carefully grades the embryos like a report card. They look at the number of cells inside (called blastomeres), how perfectly symmetrical they are, their orientation, and if there is any bad fragmentation (broken bits). We only want to use the absolute best-looking ones! 🔬
+        </div>
+
+        <div class="reveal-text">
+            The actual transfer back into the mother's uterus happens on <strong>Day 3 or Day 5</strong>, depending on the hospital's specific rules.
+        </div>
+
+        <div class="reveal-text">
+            How many do we put back? It depends on how many we have, the woman's age, and other health factors. In the UK, for example, they transfer a strict maximum of <strong>two embryos</strong> (unless circumstances are highly unusual) to completely avoid the danger of triplets or quadruplets.
+        </div>
+
+        <div class="reveal-text">
+            The transfer itself, called <strong>transcervical embryo transfer</strong>, is surprisingly simple. It involves loading the tiny embryos into a soft, flexible catheter tube. The doctor guides this tube through the cervix and gently injects the contents directly into the uterus, using ultrasound guidance so they hit the exact perfect spot. 🎯
+        </div>
+
+        <div class="reveal-text">
+            But the medical work isn't done yet! We need to strongly support the pregnancy to make it stick. This is called <strong>Luteal Phase Support</strong>.
+        </div>
+
+        <div class="reveal-text">
+            We start <strong>Progesterone supplementation</strong> (think of progesterone as the "pregnancy glue") on the very day of the egg retrieval. We must continue giving this hormone until the pregnancy reaches exactly <strong>10 weeks estimated gestational age (EGA)</strong>. Why stop at 10 weeks? Because by then, the newly formed placenta is finally strong enough to produce its very own progesterone! 🛡️
+        </div>
+
+        <div class="reveal-text">
+            This progesterone support is absolutely crucial—it vastly improves pregnancy outcomes in IVF.
+        </div>
+
+        <div class="reveal-text">
+            To officially check if the IVF worked and she is pregnant, we do a blood test for <strong>quantitative serum β hCG</strong> (the pregnancy hormone) about <strong>12–14 days</strong> after the transfer.
+        </div>
+
+        <div class="reveal-text">
+            Next, we’ll look at some <strong>Common Techniques in ART</strong> that make the process even more amazing.
+        </div>
+
+        <div class="reveal-text">
+            First, there is <strong>Preimplantation Genetic Diagnosis (PGD)</strong>. I want you to think of this as "Embryo Screening." 🧬
+        </div>
+
+        <div class="reveal-text">
+            We can actually screen the embryos for diseases <em>before</em> we even implant them! We safely analyze a tiny portion of each embryo to look for specific genetic mutations or aneuploidy (which means having abnormal chromosome numbers). 
+        </div>
+
+        <div class="reveal-text">
+            PGD is a fantastic alternative to prenatal diagnosis because it avoids the heartbreaking choice of having to terminate a pregnancy later. It makes it highly likely that the baby will be born completely free of specific inherited diseases, such as <strong>cystic fibrosis</strong> or <strong>sickle cell disease</strong>.
+        </div>
+
+        <div class="reveal-text">
+            Second, there is a technique called <strong>Intracytoplasmic Sperm Injection (ICSI)</strong>. 💉
+        </div>
+
+        <div class="reveal-text">
+            Remember how we usually mix 25,000 sperm with an egg and let them fight to get in? Well, sometimes the sperm are just too weak or slow to break the shell. ICSI involves the <strong>direct injection of a selected, single sperm</strong> right into the middle of the egg using a microscopic needle! It's like a VIP taxi ride for the sperm.
+        </div>
+
+        <div class="reveal-text">
+            We typically use this ICSI method for severe <strong>male factor infertility</strong> (if semen parameters are very abnormal), or if there was suboptimal or totally failed fertilization in a previous normal IVF cycle.
+        </div>
+
+        <div class="reveal-text">
+            We also have the fantastic option of the <strong>Transfer of Cryopreserved Embryo(s)</strong> (Frozen Embryo Transfer).
+        </div>
+
+        <div class="reveal-text">
+            The major advantage here is sheer convenience and comfort for the mother. If she uses frozen embryos from a previous cycle, there is absolutely no need for that intense ovarian stimulation medication or the painful egg retrieval surgery again! It offers great flexibility in scheduling the embryo transfer.
+        </div>
+
+        <div class="reveal-text">
+            Finally, let's look at the <strong>Pregnancy Outcome</strong>. How often does this work?
+        </div>
+
+        <div class="reveal-text">
+            The live birth rate per IVF cycle depends heavily on the female's age and the medical reason for their infertility. Typically, patients aged <strong>< 35 years</strong> (under 35) or those using <strong>donor egg IVF</strong> have the absolute best live birth pregnancy rates. 📉
+        </div>
+
+        <div class="reveal-text">
+            However, we must strictly mention the effect of ART on <strong>multifetal pregnancy</strong>. While transferring multiple embryos back into the womb might improve the overall pregnancy rate, it will definitely also increase the number of dangerous multiple pregnancies (twins, triplets), which carry much higher health risks for the babies and the mother.
+        </div>
+
+        <!-- VIP Section (Continuous Flow) -->
+        <div class="reveal-text mt-16 text-center border-t border-gray-800 pt-12">
+            <p class="mb-6 text-xl text-gray-300 font-bold">
+                Wow, you did incredible! That brings us to the end of this massive, combined lecture note covering seven huge medical topics! 🎉
+            </p>
+            <p class="mb-8">
+                Join our <span class="highlight text-green-400">VIP</span> if you're yet to, for more study materials and other incredible bonuses (worth #115,000). 🎁
+            </p>
+            <p class="mb-6 text-lg">
+                For more details, click below:
+                <br><br>
+                👇
+            </p>
+            <a href="https://tinyurl.com/2dbtvx2b" target="_blank" class="vip-btn hover:-translate-y-1 shadow-lg">
+                Click Here to Join VIP
+            </a>
+        </div>
+
+    </main>
+
+    <script>
+        // Progress Bar Logic
+        window.onscroll = function() {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (winScroll / height) * 100;
+            document.getElementById("progress-bar").style.width = scrolled + "%";
+        };
+
+        // Scroll Animation Logic (Intersection Observer)
+        document.addEventListener("DOMContentLoaded", function() {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+
+            const elements = document.querySelectorAll('.reveal-text');
+            elements.forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+          </html>
